@@ -752,6 +752,19 @@ function UpgradeModal({ onClose, onUpgrade, recipeCount }) {
   );
 }
 
+// ─── MACROS TAB ───────────────────────────────────────────────────────────────
+function MacrosTab() {
+  return (
+    <div>
+      <h1 style={{fontFamily:SERIF,fontWeight:500,fontSize:"2rem",marginBottom:14}}>Macros</h1>
+      <div style={{background:B.card,borderRadius:22,padding:22,lineHeight:1.7}}>
+        <div style={{fontWeight:700,marginBottom:6}}>Coming soon.</div>
+        <div style={{color:B.soft}}>See protein, carbs and fat for your recipes.</div>
+      </div>
+    </div>
+  );
+}
+
 // ─── PLAN TAB ─────────────────────────────────────────────────────────────────
 function PlanTab() {
   return (
@@ -1007,7 +1020,7 @@ export default function App() {
   const chip = (on) => ({flex:"0 0 auto",minHeight:40,padding:"0 18px",borderRadius:20,border:0,fontWeight:700,fontSize:"0.9rem",cursor:"pointer",background:on?B.accent:B.chip,color:on?"#FFFFFF":B.ink});
   const row = {width:"100%",minHeight:52,textAlign:"left",padding:"0 20px",background:B.card,border:0,borderRadius:18,fontSize:"1rem",fontWeight:700,color:B.ink,cursor:"pointer"};
   const navBtn = (name) => (
-    <button key={name} onClick={()=>setTab(name)} aria-current={tab===name?"page":undefined} style={{minWidth:72,minHeight:48,border:0,background:"none",fontSize:"0.85rem",fontWeight:tab===name?700:500,color:tab===name?B.accent:B.soft,cursor:"pointer"}}>{name}</button>
+    <button key={name} onClick={()=>setTab(name)} aria-current={tab===name?"page":undefined} style={{width:"100%",minHeight:48,border:0,background:"none",fontSize:"0.85rem",fontWeight:tab===name?700:500,color:tab===name?B.accent:B.soft,cursor:"pointer"}}>{name}</button>
   );
 
   return (
@@ -1054,6 +1067,8 @@ export default function App() {
 
           {tab==="Plan" && <PlanTab/>}
 
+          {tab==="Macros" && <MacrosTab/>}
+
           {tab==="Profile" && (
             <div style={{display:"flex",flexDirection:"column",gap:10}}>
               <h1 style={{fontFamily:SERIF,fontWeight:500,fontSize:"2rem"}}>{user?.name}</h1>
@@ -1070,10 +1085,11 @@ export default function App() {
           )}
         </main>
 
-        <div role="navigation" className="app-tabs" style={{position:"fixed",left:0,right:0,bottom:0,zIndex:40,display:"flex",justifyContent:"space-around",alignItems:"center",padding:"8px 8px calc(env(safe-area-inset-bottom,0px) + 10px)",background:B.card,borderTop:`1px solid ${B.line}`}}>
+        <div role="navigation" className="app-tabs" style={{position:"fixed",left:0,right:0,bottom:0,zIndex:40,display:"grid",gridTemplateColumns:"repeat(5,1fr)",justifyItems:"center",alignItems:"center",padding:"8px 8px calc(env(safe-area-inset-bottom,0px) + 10px)",background:B.card,borderTop:`1px solid ${B.line}`}}>
           {navBtn("Recipes")}
           {navBtn("Plan")}
           <button aria-label="Add recipe" onClick={addRecipe} disabled={uploading} style={{width:60,height:60,borderRadius:30,border:0,background:B.accent,color:"#FFFFFF",fontSize:30,cursor:"pointer"}}>{uploading?"…":"+"}</button>
+          {navBtn("Macros")}
           {navBtn("Profile")}
         </div>
         <input type="file" accept="image/*" multiple ref={fileRef} style={{display:"none"}} onChange={handleUpload}/>

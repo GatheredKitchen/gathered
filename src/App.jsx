@@ -1,5 +1,6 @@
 import { useState, useRef, useEffect } from "react";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+import { scaleIngredient } from "./scale.js";
 
 // ─── SUPABASE ─────────────────────────────────────────────────────────────────
 const SUPABASE_URL = "https://bjbsprypxrmekottuqdg.supabase.co";
@@ -21,6 +22,12 @@ const EBOOK_FOOTER = "Gathered · usegathered.app";
 const CATEGORIES = ["All","Breakfast","Lunch","Dinner","Dessert","Snacks","Drinks","Sides"];
 const TABS = ["Collection","Meal Planner"];
 const FREE_RECIPE_LIMIT = 10;
+
+// Headers for our own API routes: proves who is signed in.
+const authHeaders = async () => {
+  const { data } = await supabase.auth.getSession();
+  return { "Content-Type": "application/json", Authorization: `Bearer ${data.session?.access_token || ""}` };
+};
 
 // ─── FORMATTERS ───────────────────────────────────────────────────────────────
 const fmtSMS = (r, senderName) =>
@@ -137,7 +144,7 @@ const parseFromImages = async (files) => {
   }));
   const res = await fetch("/api/scan", {
     method: "POST",
-    headers: { "Content-Type": "application/json" },
+    headers: await authHeaders(),
     body: JSON.stringify({ images }),
   });
   if (!res.ok) {
@@ -901,7 +908,7 @@ function UpgradeModal({ onClose, onUpgrade, recipeCount }) {
               "Unlimited recipes + AI scanning",
               "Personalized ebook generation",
               "SMS sharing & export",
-              "Meal planner + grocery list (V2)",
+              "Meal planner + grocery list (coming soon)",
               "Cancel anytime",
             ].map(f=>(
               <div key={f} style={{display:"flex",alignItems:"center",gap:11,fontSize:"0.86rem",color:B.fog,fontWeight:300}}>
@@ -1085,8 +1092,7 @@ export default function App() {
     try {
       const res = await fetch("/api/create-checkout", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ userId: user.id, userEmail: user.email }),
+        headers: await authHeaders(),
       });
       const data = await res.json();
       if (data.url) window.location.href = data.url;
@@ -1099,8 +1105,7 @@ export default function App() {
     try {
       const res = await fetch("/api/customer-portal", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ customerId: subscription.customerId }),
+        headers: await authHeaders(),
       });
       const data = await res.json();
       if (data.url) window.location.href = data.url;
@@ -1218,31 +1223,6 @@ export default function App() {
       console.error(err);
       showToast("Couldn't upload photo. Try again.", "err");
     } finally { setUploadingPhoto(false); }
-  };
-
-  const scaleIngredient = (ingredient, multiplier) => {
-    if (multiplier === 1 || !ingredient) return ingredient;
-    return ingredient.replace(/^(\d+\s+\d+\/\d+|\d+\/\d+|\d*\.\d+|\d+)/, (match) => {
-      let value;
-      if (match.includes(" ")) {
-        const [whole, frac] = match.split(" ");
-        const [num, den] = frac.split("/");
-        value = parseInt(whole) + parseInt(num) / parseInt(den);
-      } else if (match.includes("/")) {
-        const [num, den] = match.split("/");
-        value = parseInt(num) / parseInt(den);
-      } else { value = parseFloat(match); }
-      const scaled = value * multiplier;
-      if (scaled === Math.floor(scaled)) return String(scaled);
-      const rounded = Math.round(scaled * 100) / 100;
-      const whole = Math.floor(rounded);
-      const decimal = rounded - whole;
-      const fractions = { 0.25: "1/4", 0.33: "1/3", 0.5: "1/2", 0.67: "2/3", 0.75: "3/4" };
-      for (const [dec, frac] of Object.entries(fractions)) {
-        if (Math.abs(decimal - parseFloat(dec)) < 0.05) return whole > 0 ? `${whole} ${frac}` : frac;
-      }
-      return rounded.toString();
-    });
   };
 
   const normalize = (r) => ({

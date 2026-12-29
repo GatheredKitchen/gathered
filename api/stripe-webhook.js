@@ -1,5 +1,7 @@
 // /api/stripe-webhook.js — Listens for Stripe events and updates Supabase
 
+import crypto from "node:crypto";
+
 export const config = {
   maxDuration: 30,
   api: { bodyParser: false },
@@ -11,13 +13,24 @@ async function getRawBody(req) {
   return Buffer.concat(chunks);
 }
 
+// Rejects any message that was not signed by Stripe.
+function fromStripe(body, header, secret) {
+  const parts = (header || "").split(",").map((p) => p.split("="));
+  const time = parts.find(([k]) => k === "t")?.[1];
+  if (!time || Math.abs(Date.now() / 1000 - Number(time)) > 300) return false;
+  const expected = Buffer.from(crypto.createHmac("sha256", secret).update(`${time}.${body}`).digest("hex"));
+  return parts.some(([k, v]) => {
+    const given = Buffer.from(v || "");
+    return k === "v1" && given.length === expected.length && crypto.timingSafeEqual(given, expected);
+  });
+}
+
 async function updateSupabase(userId, data) {
   const SUPABASE_URL = "https://bjbsprypxrmekottuqdg.supabase.co";
   const SERVICE_KEY = process.env.SUPABASE_SERVICE_KEY;
 
   if (!SERVICE_KEY) {
-    console.error("Missing SUPABASE_SERVICE_KEY env var");
-    return;
+    throw new Error("Missing SUPABASE_SERVICE_KEY env var");
   }
 
   // Upsert subscription record
@@ -38,7 +51,7 @@ async function updateSupabase(userId, data) {
 
   if (!res.ok) {
     const err = await res.text();
-    console.error("Supabase update failed:", err);
+    throw new Error(`Supabase update failed: ${err}`);
   }
 }
 
@@ -49,8 +62,12 @@ export default async function handler(req, res) {
     const rawBody = await getRawBody(req);
     const bodyText = rawBody.toString("utf8");
 
-    // Note: For production, verify the Stripe signature.
-    // For now we parse the event directly — works for test mode.
+    const secret = process.env.STRIPE_WEBHOOK_SECRET;
+    if (!secret) return res.status(500).json({ error: "Webhook secret not configured" });
+    if (!fromStripe(bodyText, req.headers["stripe-signature"], secret)) {
+      return res.status(400).json({ error: "Invalid signature" });
+    }
+
     const event = JSON.parse(bodyText);
 
     console.log("Stripe event:", event.type);

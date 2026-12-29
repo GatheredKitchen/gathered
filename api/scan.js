@@ -1,3 +1,5 @@
+import { getUser } from "./_auth.js";
+
 export const config = {
   maxDuration: 60,
   api: {
@@ -10,7 +12,7 @@ export const config = {
 export default async function handler(req, res) {
   res.setHeader("Access-Control-Allow-Origin", "*");
   res.setHeader("Access-Control-Allow-Methods", "POST, OPTIONS");
-  res.setHeader("Access-Control-Allow-Headers", "Content-Type");
+  res.setHeader("Access-Control-Allow-Headers", "Content-Type, Authorization");
 
   if (req.method === "OPTIONS") {
     return res.status(200).end();
@@ -21,6 +23,10 @@ export default async function handler(req, res) {
   }
 
   try {
+    if (!(await getUser(req))) {
+      return res.status(401).json({ error: "Please sign in to scan recipes." });
+    }
+
     const ANTHROPIC_KEY = process.env.ANTHROPIC_KEY;
 
     if (!ANTHROPIC_KEY) {

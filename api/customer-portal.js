@@ -1,5 +1,7 @@
 // /api/customer-portal.js — Opens Stripe Customer Portal for managing/canceling subscription
 
+import { getUser, SUPABASE_URL } from "./_auth.js";
+
 export const config = {
   maxDuration: 20,
 };
@@ -7,14 +9,24 @@ export const config = {
 export default async function handler(req, res) {
   res.setHeader("Access-Control-Allow-Origin", "*");
   res.setHeader("Access-Control-Allow-Methods", "POST, OPTIONS");
-  res.setHeader("Access-Control-Allow-Headers", "Content-Type");
+  res.setHeader("Access-Control-Allow-Headers", "Content-Type, Authorization");
 
   if (req.method === "OPTIONS") return res.status(200).end();
   if (req.method !== "POST") return res.status(405).json({ error: "Method not allowed" });
 
   try {
-    const { customerId } = req.body;
-    if (!customerId) return res.status(400).json({ error: "Missing customerId" });
+    const user = await getUser(req);
+    if (!user) return res.status(401).json({ error: "Please sign in first." });
+
+    // Look up this user's own billing ID; never trust one sent by the browser.
+    const SERVICE_KEY = process.env.SUPABASE_SERVICE_KEY;
+    const lookup = await fetch(
+      `${SUPABASE_URL}/rest/v1/subscriptions?user_id=eq.${user.id}&select=stripe_customer_id`,
+      { headers: { apikey: SERVICE_KEY, Authorization: `Bearer ${SERVICE_KEY}` } }
+    );
+    const rows = lookup.ok ? await lookup.json() : [];
+    const customerId = rows[0]?.stripe_customer_id;
+    if (!customerId) return res.status(404).json({ error: "No billing info found." });
 
     const STRIPE_SECRET = process.env.STRIPE_SECRET_KEY;
     if (!STRIPE_SECRET) return res.status(500).json({ error: "Stripe not configured" });

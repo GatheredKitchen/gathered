@@ -1086,11 +1086,11 @@ export default function App() {
         </main>
 
         <div role="navigation" className="app-tabs" style={{position:"fixed",left:0,right:0,bottom:0,zIndex:40,display:"grid",gridTemplateColumns:"repeat(5,1fr)",justifyItems:"center",alignItems:"center",padding:"8px 8px calc(env(safe-area-inset-bottom,0px) + 10px)",background:B.card,borderTop:`1px solid ${B.line}`}}>
-          {navBtn("Recipes")}
-          {navBtn("Plan")}
-          <button aria-label="Add recipe" onClick={addRecipe} disabled={uploading} style={{width:60,height:60,borderRadius:30,border:0,background:B.accent,color:"#FFFFFF",fontSize:30,cursor:"pointer"}}>{uploading?"…":"+"}</button>
-          {navBtn("Macros")}
           {navBtn("Profile")}
+          {navBtn("Recipes")}
+          <button aria-label="Add recipe" onClick={addRecipe} disabled={uploading} style={{width:60,height:60,borderRadius:30,border:0,background:B.accent,color:"#FFFFFF",fontSize:30,cursor:"pointer"}}>{uploading?"…":"+"}</button>
+          {navBtn("Plan")}
+          {navBtn("Macros")}
         </div>
         <input type="file" accept="image/*" multiple ref={fileRef} style={{display:"none"}} onChange={handleUpload}/>
         {uploading && (

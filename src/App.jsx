@@ -8,19 +8,23 @@ const SUPABASE_KEY = "sb_publishable_I7BGVOOAjXcPlLrLZfdsUw_UeuQIyNm";
 const supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
 
 // ─── BRAND ───────────────────────────────────────────────────────────────────
+// Warm cream theme. "black" is the text color on accent buttons, "white" is the main ink color.
 const B = {
-  black:"#0A0A0A", charcoal:"#111111", graphite:"#1C1C1C", smoke:"#2A2A2A",
-  mid:"#555555", silver:"#999999", fog:"#D0D0D0", white:"#FFFFFF",
-  gold:"#C9A84C", goldL:"#E2C97E", goldD:"#6B5010",
-  goldBg:"rgba(201,168,76,0.08)", goldBd:"rgba(201,168,76,0.22)",
+  bg:"#FBF6EE", card:"#FFFDF9", chip:"#F1E7D8", line:"#EDE2D1", ink:"#3B332C", soft:"#6F6359",
+  accent:"#A4502F", wordmark:"#8A6A1F",
+  black:"#FFFFFF", charcoal:"#FFFDF9", graphite:"#F1E7D8", smoke:"#EDE2D1",
+  mid:"#6F6359", silver:"#6F6359", fog:"#3B332C", white:"#3B332C",
+  gold:"#A4502F", goldL:"#7E3D24", goldD:"#D9B8A5",
+  goldBg:"rgba(164,80,47,0.08)", goldBd:"rgba(164,80,47,0.25)",
 };
+const SERIF = "'Fraunces',Georgia,serif";
+const SANS = "'Nunito Sans',sans-serif";
 
 const APP_NAME    = "Gathered";
 const SMS_FOOTER  = "Shared via Gathered · usegathered.app";
 const EBOOK_FOOTER = "Gathered · usegathered.app";
 
 const CATEGORIES = ["All","Breakfast","Lunch","Dinner","Dessert","Snacks","Drinks","Sides"];
-const TABS = ["Collection","Meal Planner"];
 const FREE_RECIPE_LIMIT = 10;
 
 // Headers for our own API routes: proves who is signed in.
@@ -67,39 +71,39 @@ const makeEbook = (user, recipes) => {
   return `<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8">
 <title>${user.name}'s Gathered Collection</title>
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,600;1,300&family=Jost:wght@300;400;500&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:wght@400;500&family=Nunito+Sans:wght@300;400;500;700&display=swap');
 *{margin:0;padding:0;box-sizing:border-box}
-body{font-family:'Jost',sans-serif;background:#0A0A0A;color:#F5F5F5}
-.cover{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:80px;border-bottom:1px solid #C9A84C}
-.g-wordmark{font-family:'Cormorant Garamond',serif;font-size:0.85rem;letter-spacing:0.5em;text-transform:uppercase;color:#C9A84C;margin-bottom:48px}
-.mono{width:90px;height:90px;border-radius:50%;border:1px solid #C9A84C;display:flex;align-items:center;justify-content:center;font-family:'Cormorant Garamond',serif;font-size:2rem;color:#C9A84C;margin:0 auto 28px}
-.cover-name{font-size:0.72rem;letter-spacing:0.3em;text-transform:uppercase;color:#999;margin-bottom:10px}
-.cover h1{font-family:'Cormorant Garamond',serif;font-size:3.8rem;font-weight:300;color:#F5F5F5;margin-bottom:10px}
-.cover-tag{font-size:0.7rem;letter-spacing:0.25em;text-transform:uppercase;color:#C9A84C;margin-top:6px}
-.cover-count{font-size:0.78rem;color:#555;margin-top:14px}
-.toc{padding:70px 80px;border-bottom:1px solid #1C1C1C}
-.toc h2{font-family:'Cormorant Garamond',serif;font-size:1.3rem;font-weight:300;color:#C9A84C;letter-spacing:0.25em;text-transform:uppercase;margin-bottom:36px}
-.toc-row{display:flex;justify-content:space-between;align-items:center;padding:13px 0;border-bottom:1px solid #1C1C1C}
-.toc-row span:first-child{font-size:0.9rem;color:#D0D0D0}
-.toc-row span:last-child{font-size:0.68rem;letter-spacing:0.15em;text-transform:uppercase;color:#C9A84C}
-.ch{padding:50px 80px 20px;border-bottom:1px solid #1C1C1C}
-.ch h2{font-family:'Cormorant Garamond',serif;font-size:1.15rem;font-weight:300;color:#C9A84C;letter-spacing:0.3em;text-transform:uppercase}
-.recipe{padding:50px 80px;border-bottom:1px solid #1C1C1C}
+body{font-family:'Nunito Sans',sans-serif;background:#FBF6EE;color:#3B332C}
+.cover{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:80px;border-bottom:1px solid #A4502F}
+.g-wordmark{font-family:'Fraunces',Georgia,serif;font-size:0.85rem;letter-spacing:0.5em;text-transform:uppercase;color:#A4502F;margin-bottom:48px}
+.mono{width:90px;height:90px;border-radius:50%;border:1px solid #A4502F;display:flex;align-items:center;justify-content:center;font-family:'Fraunces',Georgia,serif;font-size:2rem;color:#A4502F;margin:0 auto 28px}
+.cover-name{font-size:0.72rem;letter-spacing:0.3em;text-transform:uppercase;color:#6F6359;margin-bottom:10px}
+.cover h1{font-family:'Fraunces',Georgia,serif;font-size:3.8rem;font-weight:300;color:#3B332C;margin-bottom:10px}
+.cover-tag{font-size:0.7rem;letter-spacing:0.25em;text-transform:uppercase;color:#A4502F;margin-top:6px}
+.cover-count{font-size:0.78rem;color:#6F6359;margin-top:14px}
+.toc{padding:70px 80px;border-bottom:1px solid #EDE2D1}
+.toc h2{font-family:'Fraunces',Georgia,serif;font-size:1.3rem;font-weight:300;color:#A4502F;letter-spacing:0.25em;text-transform:uppercase;margin-bottom:36px}
+.toc-row{display:flex;justify-content:space-between;align-items:center;padding:13px 0;border-bottom:1px solid #EDE2D1}
+.toc-row span:first-child{font-size:0.9rem;color:#3B332C}
+.toc-row span:last-child{font-size:0.68rem;letter-spacing:0.15em;text-transform:uppercase;color:#A4502F}
+.ch{padding:50px 80px 20px;border-bottom:1px solid #EDE2D1}
+.ch h2{font-family:'Fraunces',Georgia,serif;font-size:1.15rem;font-weight:300;color:#A4502F;letter-spacing:0.3em;text-transform:uppercase}
+.recipe{padding:50px 80px;border-bottom:1px solid #EDE2D1}
 .rh{display:flex;align-items:flex-start;gap:24px;margin-bottom:40px}
 .re{font-size:52px}
-.rt{font-family:'Cormorant Garamond',serif;font-size:2.2rem;font-weight:300;color:#F5F5F5;margin-bottom:12px}
+.rt{font-family:'Fraunces',Georgia,serif;font-size:2.2rem;font-weight:300;color:#3B332C;margin-bottom:12px}
 .rm{display:flex;gap:14px;flex-wrap:wrap}
-.rm span{font-size:0.68rem;letter-spacing:0.15em;text-transform:uppercase;color:#C9A84C;border:1px solid rgba(201,168,76,0.3);padding:4px 12px;border-radius:2px}
+.rm span{font-size:0.68rem;letter-spacing:0.15em;text-transform:uppercase;color:#A4502F;border:1px solid rgba(164,80,47,0.3);padding:4px 12px;border-radius:2px}
 .grid{display:grid;grid-template-columns:1fr 2fr;gap:50px}
-.lbl{font-size:0.6rem;letter-spacing:0.3em;text-transform:uppercase;color:#C9A84C;margin-bottom:18px;padding-bottom:10px;border-bottom:1px solid rgba(201,168,76,0.25)}
-.ings{list-style:none}.ings li{padding:9px 0;border-bottom:1px solid #1C1C1C;font-size:0.88rem;color:#D0D0D0;font-weight:300}
+.lbl{font-size:0.6rem;letter-spacing:0.3em;text-transform:uppercase;color:#A4502F;margin-bottom:18px;padding-bottom:10px;border-bottom:1px solid rgba(164,80,47,0.25)}
+.ings{list-style:none}.ings li{padding:9px 0;border-bottom:1px solid #EDE2D1;font-size:0.88rem;color:#3B332C;font-weight:300}
 .steps{list-style:none;counter-reset:s}
-.steps li{counter-increment:s;display:flex;gap:18px;padding:12px 0;border-bottom:1px solid #1C1C1C;font-size:0.88rem;color:#D0D0D0;font-weight:300;line-height:1.65}
-.steps li::before{content:counter(s);font-family:'Cormorant Garamond',serif;font-size:1.3rem;color:#C9A84C;min-width:20px;line-height:1}
-.notes{margin-top:24px;border-left:2px solid #C9A84C;padding:12px 18px;font-style:italic;font-size:0.85rem;color:#777;font-weight:300}
+.steps li{counter-increment:s;display:flex;gap:18px;padding:12px 0;border-bottom:1px solid #EDE2D1;font-size:0.88rem;color:#3B332C;font-weight:300;line-height:1.65}
+.steps li::before{content:counter(s);font-family:'Fraunces',Georgia,serif;font-size:1.3rem;color:#A4502F;min-width:20px;line-height:1}
+.notes{margin-top:24px;border-left:2px solid #A4502F;padding:12px 18px;font-style:italic;font-size:0.85rem;color:#6F6359;font-weight:300}
 .footer{padding:50px;text-align:center}
-.footer-brand{font-family:'Cormorant Garamond',serif;font-size:1rem;letter-spacing:0.4em;text-transform:uppercase;color:#2A2A2A;margin-bottom:6px}
-.footer-tag{font-size:0.65rem;letter-spacing:0.2em;text-transform:uppercase;color:#1C1C1C}
+.footer-brand{font-family:'Fraunces',Georgia,serif;font-size:1rem;letter-spacing:0.4em;text-transform:uppercase;color:#EDE2D1;margin-bottom:6px}
+.footer-tag{font-size:0.65rem;letter-spacing:0.2em;text-transform:uppercase;color:#EDE2D1}
 </style></head><body>
 <div class="cover">
   <div class="g-wordmark">Gathered</div>
@@ -177,14 +181,6 @@ function AuthScreen({ onAuth }) {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   const [success, setSuccess] = useState("");
-  const [isMobile, setIsMobile] = useState(typeof window !== "undefined" ? window.innerWidth < 900 : false);
-
-  useEffect(() => {
-    const handler = () => setIsMobile(window.innerWidth < 900);
-    window.addEventListener("resize", handler);
-    return () => window.removeEventListener("resize", handler);
-  }, []);
-
   const handleSubmit = async (e) => {
     e.preventDefault();
     setError(""); setSuccess(""); setLoading(true);
@@ -216,203 +212,60 @@ function AuthScreen({ onAuth }) {
     } finally { setLoading(false); }
   };
 
-  if (isMobile) {
-    return (
-      <>
-        <style>{CSS}</style>
-        <div style={{minHeight:"100vh",background:B.black,display:"flex",flexDirection:"column",paddingTop:"env(safe-area-inset-top,20px)",paddingBottom:"env(safe-area-inset-bottom,20px)"}}>
-          <div style={{padding:"40px 28px 24px",textAlign:"center"}}>
-            <div style={{display:"flex",justifyContent:"center",marginBottom:18}}>
-              <SprigMark size={52}/>
-            </div>
-            <div style={{fontFamily:"'Cormorant Garamond',serif",fontSize:"0.78rem",letterSpacing:"0.45em",textTransform:"uppercase",color:B.gold,marginBottom:22}}>Gathered</div>
-            <div style={{fontFamily:"'Cormorant Garamond',serif",fontSize:"2.4rem",fontWeight:300,color:B.white,lineHeight:1.1,marginBottom:14}}>
-              Every recipe<br/>worth keeping.
-            </div>
-            <div style={{width:36,height:1,background:B.gold,margin:"0 auto 18px"}}/>
-            <div style={{fontSize:"0.88rem",color:B.silver,fontWeight:300,lineHeight:1.7,padding:"0 12px"}}>
-              Scan, save, and share the recipes that matter.
-            </div>
-          </div>
-          <div style={{flex:1,padding:"0 24px 32px"}}>
-            <div style={{background:B.charcoal,border:`1px solid ${B.graphite}`,borderRadius:6,padding:"28px 22px"}}>
-              <div style={{display:"flex",gap:0,border:`1px solid ${B.graphite}`,borderRadius:3,overflow:"hidden",marginBottom:26}}>
-                {["login","signup"].map(m=>(
-                  <button key={m} type="button" onClick={()=>{ setMode(m); setError(""); setSuccess(""); }}
-                    style={{flex:1,padding:"11px 0",background:mode===m?B.gold:"none",color:mode===m?B.black:B.silver,border:"none",fontSize:"0.72rem",letterSpacing:"0.14em",textTransform:"uppercase",cursor:"pointer",fontFamily:"'Jost',sans-serif",fontWeight:mode===m?600:400,transition:"all 0.15s"}}>
-                    {m==="login"?"Sign In":"Sign Up"}
-                  </button>
-                ))}
-              </div>
-              {mode==="reset" ? (
-                <>
-                  <div style={{fontFamily:"'Cormorant Garamond',serif",fontSize:"1.5rem",fontWeight:300,color:B.white,marginBottom:6}}>Reset Password</div>
-                  <div style={{fontSize:"0.8rem",color:B.mid,marginBottom:22,fontWeight:300,lineHeight:1.5}}>Enter your email and we'll send a reset link.</div>
-                </>
-              ) : (
-                <>
-                  <div style={{fontFamily:"'Cormorant Garamond',serif",fontSize:"1.6rem",fontWeight:300,color:B.white,marginBottom:6,lineHeight:1.15}}>
-                    {mode==="login"?"Welcome back.":"Join Gathered."}
-                  </div>
-                  <div style={{fontSize:"0.8rem",color:B.mid,marginBottom:22,fontWeight:300}}>
-                    {mode==="login"?"Sign in to your collection.":"Create your free account."}
-                  </div>
-                </>
-              )}
-              {error && <div style={{background:"rgba(139,26,26,0.15)",border:"1px solid rgba(139,26,26,0.4)",borderRadius:3,padding:"10px 14px",fontSize:"0.8rem",color:"#E88080",marginBottom:16}}>{error}</div>}
-              {success && <div style={{background:"rgba(107,124,92,0.15)",border:"1px solid rgba(107,124,92,0.4)",borderRadius:3,padding:"10px 14px",fontSize:"0.8rem",color:"#A8C49A",marginBottom:16}}>{success}</div>}
-              <form onSubmit={handleSubmit}>
-                {mode==="signup" && (
-                  <>
-                    <label style={LS.lbl}>Your Name</label>
-                    <input style={LS.inp} placeholder="Your name" value={name} onChange={e=>setName(e.target.value)} autoFocus autoComplete="name"/>
-                  </>
-                )}
-                <label style={LS.lbl}>Email Address</label>
-                <input style={LS.inp} type="email" placeholder="hello@example.com" value={email} onChange={e=>setEmail(e.target.value)} autoFocus={mode!=="signup"} autoComplete="email" inputMode="email"/>
-                {mode!=="reset" && (
-                  <>
-                    <label style={LS.lbl}>Password</label>
-                    <input style={LS.inp} type="password" placeholder={mode==="signup"?"Create a strong password":"Your password"} value={password} onChange={e=>setPassword(e.target.value)} autoComplete={mode==="signup"?"new-password":"current-password"}/>
-                  </>
-                )}
-                <button style={{...LS.btn, opacity:loading?0.7:1}} type="submit" disabled={loading}>
-                  {loading ? "Please wait…" : mode==="login" ? "Enter My Collection →" : mode==="signup" ? "Create My Account →" : "Send Reset Link →"}
-                </button>
-              </form>
-              {mode==="login" && (
-                <button type="button" onClick={()=>{ setMode("reset"); setError(""); setSuccess(""); }}
-                  style={{background:"none",border:"none",color:B.mid,fontSize:"0.78rem",cursor:"pointer",marginTop:14,fontFamily:"'Jost',sans-serif",display:"block",width:"100%",textAlign:"center",padding:"8px"}}>
-                  Forgot your password?
-                </button>
-              )}
-              {mode==="reset" && (
-                <button type="button" onClick={()=>{ setMode("login"); setError(""); setSuccess(""); }}
-                  style={{background:"none",border:"none",color:B.mid,fontSize:"0.78rem",cursor:"pointer",marginTop:14,fontFamily:"'Jost',sans-serif",display:"block",width:"100%",textAlign:"center",padding:"8px"}}>
-                  Back to sign in
-                </button>
-              )}
-            </div>
-            <div style={{marginTop:32,padding:"0 6px"}}>
-              <div style={{fontSize:"0.62rem",letterSpacing:"0.2em",textTransform:"uppercase",color:B.gold,textAlign:"center",marginBottom:16,fontWeight:500}}>What you'll get</div>
-              <div style={{display:"flex",flexDirection:"column",gap:11}}>
-                {[
-                  "AI recipe scanning from any photo",
-                  "Personalized ebook you can print or share",
-                  "SMS sharing in one tap",
-                  "Meal planning calendar — coming soon",
-                ].map(f=>(
-                  <div key={f} style={{display:"flex",alignItems:"center",gap:12,fontSize:"0.82rem",color:B.fog,fontWeight:300}}>
-                    <span style={{color:B.gold,fontSize:"0.6rem"}}>✦</span>{f}
-                  </div>
-                ))}
-              </div>
-            </div>
-            <div style={{marginTop:28,fontSize:"0.68rem",color:B.mid,textAlign:"center",fontWeight:300,lineHeight:1.7,padding:"0 12px"}}>
-              By creating an account you agree to our{" "}
-              <a href="/terms.html" target="_blank" style={{color:B.gold,textDecoration:"none"}}>Terms of Use</a>
-              {" "}and{" "}
-              <a href="/privacy.html" target="_blank" style={{color:B.gold,textDecoration:"none"}}>Privacy Policy</a>
-            </div>
-          </div>
-        </div>
-      </>
-    );
-  }
+  const switchTo = (m) => { setMode(m); setError(""); setSuccess(""); };
+  const linkBtn = {background:"none",border:"none",color:B.accent,fontWeight:700,fontSize:"0.9rem",cursor:"pointer",width:"100%",minHeight:44,marginTop:6};
 
   return (
     <>
       <style>{CSS}</style>
-      <div style={{minHeight:"100vh",display:"flex",background:B.black}}>
-        <div style={{flex:1,padding:"80px 64px",display:"flex",flexDirection:"column",justifyContent:"center",borderRight:`1px solid ${B.graphite}`}}>
-          <div style={{display:"flex",alignItems:"center",gap:12,marginBottom:32}}>
-            <SprigMark size={22}/>
-            <div style={{fontFamily:"'Cormorant Garamond',serif",fontSize:"0.85rem",letterSpacing:"0.45em",textTransform:"uppercase",color:B.gold}}>Gathered</div>
+      <div style={{background:B.bg,color:B.ink,padding:"32px 20px 40px",fontFamily:SANS}}>
+        <div style={{maxWidth:420,margin:"0 auto"}}>
+          <div style={{textAlign:"center",marginBottom:22}}>
+            <div style={{display:"flex",justifyContent:"center",marginBottom:10}}><SprigMark size={40}/></div>
+            <div style={{fontFamily:SERIF,fontSize:"2rem",fontWeight:500,lineHeight:1.15}}>
+              {mode==="login" ? "Welcome back." : mode==="signup" ? "Join Gathered." : "Reset password."}
+            </div>
+            <div style={{color:B.soft,marginTop:6}}>
+              {mode==="login" ? "Sign in to your recipes." : mode==="signup" ? "Your first 10 recipes are free." : "We'll email you a reset link."}
+            </div>
           </div>
-          <div style={{fontFamily:"'Cormorant Garamond',serif",fontSize:"4rem",fontWeight:300,color:B.white,lineHeight:1.05,marginBottom:20}}>
-            Every recipe<br/>worth keeping.
-          </div>
-          <div style={{fontSize:"0.95rem",color:B.silver,fontWeight:300,lineHeight:1.8,marginBottom:44}}>
-            Scan, save, and share the recipes that matter —<br/>then turn them into a beautiful ebook.
-          </div>
-          <div style={{width:36,height:1,background:B.gold,marginBottom:40}}/>
-          <div style={{display:"flex",flexDirection:"column",gap:13}}>
-            {[
-              "AI recipe scanning from any photo",
-              "Personalized ebook you can print or share",
-              "SMS sharing in one tap",
-              "Meal planning calendar — coming soon",
-            ].map(f=>(
-              <div key={f} style={{display:"flex",alignItems:"center",gap:12,fontSize:"0.87rem",color:B.fog,fontWeight:300}}>
-                <span style={{color:B.gold,fontSize:"0.65rem"}}>✦</span>{f}
-              </div>
-            ))}
-          </div>
-        </div>
-        <div style={{width:460,padding:"80px 56px",display:"flex",alignItems:"center",justifyContent:"center"}}>
-          <div style={{width:"100%"}}>
-            <div style={{display:"flex",gap:0,border:`1px solid ${B.graphite}`,borderRadius:3,overflow:"hidden",marginBottom:36}}>
+          <div style={{background:B.card,borderRadius:22,padding:"22px 20px",boxShadow:"0 6px 24px rgba(59,51,44,0.08)"}}>
+            <div style={{display:"flex",gap:8,marginBottom:22}}>
               {["login","signup"].map(m=>(
-                <button key={m} type="button" onClick={()=>{ setMode(m); setError(""); setSuccess(""); }}
-                  style={{flex:1,padding:"10px 0",background:mode===m?B.gold:"none",color:mode===m?B.black:B.silver,border:"none",fontSize:"0.75rem",letterSpacing:"0.14em",textTransform:"uppercase",cursor:"pointer",fontFamily:"'Jost',sans-serif",fontWeight:mode===m?600:400,transition:"all 0.15s"}}>
-                  {m==="login"?"Sign In":"Create Account"}
+                <button key={m} type="button" onClick={()=>switchTo(m)} style={{flex:1,minHeight:44,borderRadius:22,border:0,fontWeight:700,fontSize:"0.95rem",cursor:"pointer",background:mode===m?B.accent:B.chip,color:mode===m?"#FFFFFF":B.ink}}>
+                  {m==="login"?"Sign In":"Sign Up"}
                 </button>
               ))}
             </div>
-            {mode==="reset" ? (
-              <>
-                <div style={{fontFamily:"'Cormorant Garamond',serif",fontSize:"1.8rem",fontWeight:300,color:B.white,marginBottom:8}}>Reset Password</div>
-                <div style={{fontSize:"0.82rem",color:B.mid,marginBottom:28,fontWeight:300}}>Enter your email and we'll send a reset link.</div>
-              </>
-            ) : (
-              <>
-                <div style={{fontFamily:"'Cormorant Garamond',serif",fontSize:"2rem",fontWeight:300,color:B.white,marginBottom:8,lineHeight:1.1}}>
-                  {mode==="login"?"Welcome back.":"Join Gathered."}
-                </div>
-                <div style={{fontSize:"0.82rem",color:B.mid,marginBottom:28,fontWeight:300}}>
-                  {mode==="login"?"Sign in to your collection.":"Create your free account."}
-                </div>
-              </>
-            )}
-            {error && <div style={{background:"rgba(139,26,26,0.15)",border:"1px solid rgba(139,26,26,0.4)",borderRadius:3,padding:"10px 14px",fontSize:"0.82rem",color:"#E88080",marginBottom:18}}>{error}</div>}
-            {success && <div style={{background:"rgba(107,124,92,0.15)",border:"1px solid rgba(107,124,92,0.4)",borderRadius:3,padding:"10px 14px",fontSize:"0.82rem",color:"#A8C49A",marginBottom:18}}>{success}</div>}
+            {error && <div role="alert" style={{background:"#F8E3DE",borderRadius:14,padding:"10px 14px",fontSize:"0.9rem",color:"#8C2F1C",marginBottom:16}}>{error}</div>}
+            {success && <div style={{background:"#E8EFE0",borderRadius:14,padding:"10px 14px",fontSize:"0.9rem",color:"#3F5A2E",marginBottom:16}}>{success}</div>}
             <form onSubmit={handleSubmit}>
               {mode==="signup" && (
                 <>
-                  <label style={LS.lbl}>Your Name</label>
-                  <input style={LS.inp} placeholder="Your name" value={name} onChange={e=>setName(e.target.value)} autoFocus/>
+                  <label style={LS.lbl}>Your name</label>
+                  <input style={LS.inp} placeholder="Your name" value={name} onChange={e=>setName(e.target.value)} autoComplete="name"/>
                 </>
               )}
-              <label style={LS.lbl}>Email Address</label>
-              <input style={LS.inp} type="email" placeholder="hello@usegathered.app" value={email} onChange={e=>setEmail(e.target.value)} autoFocus={mode!=="signup"}/>
+              <label style={LS.lbl}>Email</label>
+              <input style={LS.inp} type="email" placeholder="you@example.com" value={email} onChange={e=>setEmail(e.target.value)} autoComplete="email" inputMode="email"/>
               {mode!=="reset" && (
                 <>
                   <label style={LS.lbl}>Password</label>
-                  <input style={LS.inp} type="password" placeholder={mode==="signup"?"Create a strong password":"Your password"} value={password} onChange={e=>setPassword(e.target.value)}/>
+                  <input style={LS.inp} type="password" placeholder={mode==="signup"?"Create a strong password":"Your password"} value={password} onChange={e=>setPassword(e.target.value)} autoComplete={mode==="signup"?"new-password":"current-password"}/>
                 </>
               )}
               <button style={{...LS.btn, opacity:loading?0.7:1}} type="submit" disabled={loading}>
-                {loading ? "Please wait…" : mode==="login" ? "Enter My Collection →" : mode==="signup" ? "Create My Account →" : "Send Reset Link →"}
+                {loading ? "Please wait…" : mode==="login" ? "Sign In" : mode==="signup" ? "Create My Account" : "Send Reset Link"}
               </button>
             </form>
-            {mode==="login" && (
-              <button type="button" onClick={()=>{ setMode("reset"); setError(""); setSuccess(""); }}
-                style={{background:"none",border:"none",color:B.mid,fontSize:"0.78rem",cursor:"pointer",marginTop:16,fontFamily:"'Jost',sans-serif",display:"block",width:"100%",textAlign:"center"}}>
-                Forgot your password?
-              </button>
-            )}
-            {mode==="reset" && (
-              <button type="button" onClick={()=>{ setMode("login"); setError(""); setSuccess(""); }}
-                style={{background:"none",border:"none",color:B.mid,fontSize:"0.78rem",cursor:"pointer",marginTop:16,fontFamily:"'Jost',sans-serif",display:"block",width:"100%",textAlign:"center"}}>
-                Back to sign in
-              </button>
-            )}
-            <div style={{marginTop:24,fontSize:"0.72rem",color:B.mid,textAlign:"center",fontWeight:300,lineHeight:1.7}}>
-              By creating an account you agree to our{" "}
-              <a href="/terms.html" target="_blank" style={{color:B.gold,textDecoration:"none"}}>Terms of Use</a>
-              {" "}and{" "}
-              <a href="/privacy.html" target="_blank" style={{color:B.gold,textDecoration:"none"}}>Privacy Policy</a>
-            </div>
+            {mode==="login" && <button type="button" onClick={()=>switchTo("reset")} style={linkBtn}>Forgot your password?</button>}
+            {mode==="reset" && <button type="button" onClick={()=>switchTo("login")} style={linkBtn}>Back to sign in</button>}
+          </div>
+          <div style={{marginTop:18,fontSize:"0.8rem",color:B.soft,textAlign:"center",lineHeight:1.7}}>
+            By creating an account you agree to our{" "}
+            <a href="/terms.html" target="_blank" style={{color:B.accent}}>Terms of Use</a>
+            {" "}and{" "}
+            <a href="/privacy.html" target="_blank" style={{color:B.accent}}>Privacy Policy</a>
           </div>
         </div>
       </div>
@@ -439,16 +292,16 @@ function ShareModal({ recipe, user, allRecipes, onClose }) {
     const canvas = document.createElement("canvas");
     canvas.width = W; canvas.height = H;
     const ctx = canvas.getContext("2d");
-    ctx.fillStyle = "#0A0A0A";
+    ctx.fillStyle = "#FBF6EE";
     ctx.fillRect(0, 0, W, H);
-    ctx.strokeStyle = "#C9A84C";
+    ctx.strokeStyle = "#A4502F";
     ctx.lineWidth = 2;
     ctx.strokeRect(40, 40, W - 80, H - 80);
-    ctx.strokeStyle = "rgba(201,168,76,0.3)";
+    ctx.strokeStyle = "rgba(164,80,47,0.3)";
     ctx.lineWidth = 1;
     ctx.strokeRect(56, 56, W - 112, H - 112);
     const cm = 70, cl = 120;
-    ctx.strokeStyle = "#C9A84C";
+    ctx.strokeStyle = "#A4502F";
     ctx.lineWidth = 3;
     for (const [x, y, dx, dy] of [[cm,cm,1,1],[W-cm,cm,-1,1],[cm,H-cm,1,-1],[W-cm,H-cm,-1,-1]]) {
       ctx.beginPath(); ctx.moveTo(x,y); ctx.lineTo(x+dx*cl, y); ctx.moveTo(x,y); ctx.lineTo(x, y+dy*cl); ctx.stroke();
@@ -465,33 +318,33 @@ function ShareModal({ recipe, user, allRecipes, onClose }) {
       const sprigW = (sprigImg.width / sprigImg.height) * sprigH;
       ctx.drawImage(sprigImg, W/2 - sprigW/2, 130, sprigW, sprigH);
     }
-    ctx.fillStyle = "#C9A84C";
+    ctx.fillStyle = "#A4502F";
     ctx.font = "300 28px serif";
     ctx.textAlign = "center";
     ctx.fillText("FROM THE KITCHEN OF", W/2, 460);
-    ctx.fillStyle = "#F5F5F0";
+    ctx.fillStyle = "#3B332C";
     ctx.font = "300 68px serif";
     ctx.fillText(user.name, W/2, 540);
-    ctx.strokeStyle = "rgba(201,168,76,0.5)"; ctx.lineWidth = 1;
+    ctx.strokeStyle = "rgba(164,80,47,0.5)"; ctx.lineWidth = 1;
     ctx.beginPath(); ctx.moveTo(W/2 - 120, 580); ctx.lineTo(W/2 + 120, 580); ctx.stroke();
-    ctx.fillStyle = "#F5F5F0";
+    ctx.fillStyle = "#3B332C";
     ctx.font = "300 64px serif";
     const titleLines = wrapText(ctx, recipe.title, W - 240);
     let titleY = 680;
     titleLines.forEach(line => { ctx.fillText(line, W/2, titleY); titleY += 80; });
-    ctx.fillStyle = "#999999";
+    ctx.fillStyle = "#6F6359";
     ctx.font = "300 24px sans-serif";
     const meta = [`Serves ${recipe.servings}`, recipe.prepTime ? `Prep ${recipe.prepTime}` : null, recipe.cookTime ? `Cook ${recipe.cookTime}` : null].filter(Boolean).join("  ·  ");
     ctx.fillText(meta, W/2, titleY + 20);
     let y = titleY + 90;
-    ctx.fillStyle = "#C9A84C";
+    ctx.fillStyle = "#A4502F";
     ctx.font = "400 20px sans-serif";
     ctx.textAlign = "left";
     ctx.fillText("INGREDIENTS", 100, y);
-    ctx.strokeStyle = "rgba(201,168,76,0.3)"; ctx.lineWidth = 1;
+    ctx.strokeStyle = "rgba(164,80,47,0.3)"; ctx.lineWidth = 1;
     ctx.beginPath(); ctx.moveTo(100, y + 15); ctx.lineTo(W - 100, y + 15); ctx.stroke();
     y += 55;
-    ctx.fillStyle = "#D0D0D0";
+    ctx.fillStyle = "#3B332C";
     ctx.font = "300 24px sans-serif";
     const maxIng = 12;
     recipe.ingredients.slice(0, maxIng).forEach(ing => {
@@ -499,48 +352,48 @@ function ShareModal({ recipe, user, allRecipes, onClose }) {
       lines.forEach(l => { ctx.fillText(l, 100, y); y += 36; });
     });
     if (recipe.ingredients.length > maxIng) {
-      ctx.fillStyle = "#999999";
+      ctx.fillStyle = "#6F6359";
       ctx.font = "italic 300 20px sans-serif";
       ctx.fillText(`+ ${recipe.ingredients.length - maxIng} more ingredients`, 100, y);
       y += 38;
     }
     y += 30;
-    ctx.fillStyle = "#C9A84C";
+    ctx.fillStyle = "#A4502F";
     ctx.font = "400 20px sans-serif";
     ctx.textAlign = "left";
     ctx.fillText("INSTRUCTIONS", 100, y);
-    ctx.strokeStyle = "rgba(201,168,76,0.3)"; ctx.lineWidth = 1;
+    ctx.strokeStyle = "rgba(164,80,47,0.3)"; ctx.lineWidth = 1;
     ctx.beginPath(); ctx.moveTo(100, y + 15); ctx.lineTo(W - 100, y + 15); ctx.stroke();
     y += 50;
-    ctx.fillStyle = "#D0D0D0";
+    ctx.fillStyle = "#3B332C";
     ctx.font = "300 22px sans-serif";
     const maxSteps = 8;
     recipe.instructions.slice(0, maxSteps).forEach((step, i) => {
-      ctx.fillStyle = "#C9A84C";
+      ctx.fillStyle = "#A4502F";
       ctx.font = "300 28px serif";
       ctx.fillText(`${i + 1}.`, 100, y);
-      ctx.fillStyle = "#D0D0D0";
+      ctx.fillStyle = "#3B332C";
       ctx.font = "300 22px sans-serif";
       const lines = wrapText(ctx, step, W - 240);
       lines.forEach((l) => { ctx.fillText(l, 150, y); y += 32; });
       y += 8;
     });
     if (recipe.instructions.length > maxSteps) {
-      ctx.fillStyle = "#999999";
+      ctx.fillStyle = "#6F6359";
       ctx.font = "italic 300 20px sans-serif";
       ctx.fillText(`+ ${recipe.instructions.length - maxSteps} more steps — full recipe at usegathered.app`, 100, y);
       y += 38;
     }
-    ctx.fillStyle = "#C9A84C";
+    ctx.fillStyle = "#A4502F";
     ctx.font = "300 22px sans-serif";
     ctx.textAlign = "center";
     ctx.fillText("GATHERED", W/2, H - 160);
-    ctx.strokeStyle = "rgba(201,168,76,0.5)";
+    ctx.strokeStyle = "rgba(164,80,47,0.5)";
     ctx.beginPath(); ctx.moveTo(W/2 - 80, H - 140); ctx.lineTo(W/2 + 80, H - 140); ctx.stroke();
-    ctx.fillStyle = "#999999";
+    ctx.fillStyle = "#6F6359";
     ctx.font = "300 20px sans-serif";
     ctx.fillText("usegathered.app · @ByGathered", W/2, H - 105);
-    ctx.fillStyle = "#555555";
+    ctx.fillStyle = "#6F6359";
     ctx.font = "italic 300 18px serif";
     ctx.fillText("Every recipe worth keeping.", W/2, H - 75);
     return new Promise((resolve) => {
@@ -596,7 +449,7 @@ function ShareModal({ recipe, user, allRecipes, onClose }) {
         {recipe && (
           <div style={{display:"flex",padding:"16px 24px 0",gap:8}}>
             {["single","collection"].map(m=>(
-              <button key={m} onClick={()=>setMode(m)} style={{flex:1,padding:"9px 0",border:`1px solid ${mode===m?B.gold:B.smoke}`,background:mode===m?B.gold:"none",color:mode===m?B.black:B.silver,fontSize:"0.72rem",letterSpacing:"0.12em",textTransform:"uppercase",cursor:"pointer",borderRadius:3,fontFamily:"'Jost',sans-serif",fontWeight:mode===m?600:400}}>
+              <button key={m} onClick={()=>setMode(m)} style={{flex:1,padding:"9px 0",border:`1px solid ${mode===m?B.gold:B.smoke}`,background:mode===m?B.gold:"none",color:mode===m?B.black:B.silver,fontSize:"0.72rem",letterSpacing:"0.12em",textTransform:"uppercase",cursor:"pointer",borderRadius:14,fontFamily:"'Nunito Sans',sans-serif",fontWeight:mode===m?600:400}}>
                 {m==="single" ? `${recipe.image} This Recipe` : `Full Collection (${allRecipes.length})`}
               </button>
             ))}
@@ -604,21 +457,21 @@ function ShareModal({ recipe, user, allRecipes, onClose }) {
         )}
         {mode === "single" && recipe && (
           <div style={{display:"flex", gap:8, padding:"14px 24px 0"}}>
-            <button onClick={()=>setShareFormat("card")} style={{flex:1, padding:"10px 0", border:`1px solid ${shareFormat==="card"?B.gold:B.smoke}`, background:shareFormat==="card"?"rgba(201,168,76,0.1)":"none", color:shareFormat==="card"?B.gold:B.silver, fontSize:"0.72rem", letterSpacing:"0.1em", cursor:"pointer", borderRadius:3, fontFamily:"'Jost',sans-serif", fontWeight:shareFormat==="card"?600:400}}>
+            <button onClick={()=>setShareFormat("card")} style={{flex:1, padding:"10px 0", border:`1px solid ${shareFormat==="card"?B.gold:B.smoke}`, background:shareFormat==="card"?"rgba(164,80,47,0.1)":"none", color:shareFormat==="card"?B.gold:B.silver, fontSize:"0.72rem", letterSpacing:"0.1em", cursor:"pointer", borderRadius:14, fontFamily:"'Nunito Sans',sans-serif", fontWeight:shareFormat==="card"?600:400}}>
               Branded Card
             </button>
-            <button onClick={()=>setShareFormat("text")} style={{flex:1, padding:"10px 0", border:`1px solid ${shareFormat==="text"?B.gold:B.smoke}`, background:shareFormat==="text"?"rgba(201,168,76,0.1)":"none", color:shareFormat==="text"?B.gold:B.silver, fontSize:"0.72rem", letterSpacing:"0.1em", cursor:"pointer", borderRadius:3, fontFamily:"'Jost',sans-serif", fontWeight:shareFormat==="text"?600:400}}>
+            <button onClick={()=>setShareFormat("text")} style={{flex:1, padding:"10px 0", border:`1px solid ${shareFormat==="text"?B.gold:B.smoke}`, background:shareFormat==="text"?"rgba(164,80,47,0.1)":"none", color:shareFormat==="text"?B.gold:B.silver, fontSize:"0.72rem", letterSpacing:"0.1em", cursor:"pointer", borderRadius:14, fontFamily:"'Nunito Sans',sans-serif", fontWeight:shareFormat==="text"?600:400}}>
               Text Message
             </button>
           </div>
         )}
         {mode === "single" && shareFormat === "card" && recipe && (
           <div style={{padding:"18px 24px"}}>
-            <div style={{background:B.graphite, border:`1px solid ${B.smoke}`, borderRadius:4, padding:"22px 20px", textAlign:"center"}}>
+            <div style={{background:B.graphite, border:`1px solid ${B.smoke}`, borderRadius:18, padding:"22px 20px", textAlign:"center"}}>
               <div style={{fontSize:"0.62rem", letterSpacing:"0.2em", textTransform:"uppercase", color:B.gold, marginBottom:10}}>Preview</div>
-              <div style={{fontFamily:"'Cormorant Garamond',serif", color:B.white, fontSize:"1.3rem", fontWeight:300, marginBottom:4}}>From the Kitchen of {user.name}</div>
+              <div style={{fontFamily:"'Fraunces',Georgia,serif", color:B.white, fontSize:"1.3rem", fontWeight:300, marginBottom:4}}>From the Kitchen of {user.name}</div>
               <div style={{width:60, height:1, background:B.gold, margin:"10px auto", opacity:0.5}}/>
-              <div style={{fontFamily:"'Cormorant Garamond',serif", color:B.gold, fontSize:"1.6rem", fontWeight:300, marginBottom:12}}>{recipe.title}</div>
+              <div style={{fontFamily:"'Fraunces',Georgia,serif", color:B.gold, fontSize:"1.6rem", fontWeight:300, marginBottom:12}}>{recipe.title}</div>
               <div style={{fontSize:"0.7rem", color:B.silver, marginBottom:6}}>Serves {recipe.servings} · {recipe.ingredients.length} ingredients</div>
             </div>
             <div style={{display:"flex", gap:10, marginTop:16}}>
@@ -629,7 +482,7 @@ function ShareModal({ recipe, user, allRecipes, onClose }) {
         )}
         {(mode === "collection" || shareFormat === "text") && (
           <>
-            <div style={{margin:"16px 24px 0",background:B.graphite,border:`1px solid ${B.smoke}`,borderRadius:3,overflow:"hidden"}}>
+            <div style={{margin:"16px 24px 0",background:B.graphite,border:`1px solid ${B.smoke}`,borderRadius:14,overflow:"hidden"}}>
               <div style={{padding:"8px 14px",fontSize:"0.6rem",letterSpacing:"0.25em",textTransform:"uppercase",color:B.mid,borderBottom:`1px solid ${B.smoke}`}}>Text / SMS Preview</div>
               <pre style={{padding:"14px",fontSize:"0.75rem",color:B.fog,fontFamily:"'Courier New',monospace",whiteSpace:"pre-wrap",maxHeight:210,overflowY:"auto",lineHeight:1.6}}>{text}</pre>
             </div>
@@ -642,7 +495,7 @@ function ShareModal({ recipe, user, allRecipes, onClose }) {
         {mode==="collection" && (
           <div style={{borderTop:`1px solid ${B.smoke}`,padding:"12px 24px 20px",display:"flex",alignItems:"center",justifyContent:"space-between"}}>
             <span style={{fontSize:"0.78rem",color:B.silver}}>Want a polished, printable version?</span>
-            <button style={{background:"none",border:"none",color:B.gold,fontSize:"0.8rem",cursor:"pointer",fontFamily:"'Jost',sans-serif"}} onClick={openEbook}>Generate Ebook</button>
+            <button style={{background:"none",border:"none",color:B.gold,fontSize:"0.8rem",cursor:"pointer",fontFamily:"'Nunito Sans',sans-serif"}} onClick={openEbook}>Generate Ebook</button>
           </div>
         )}
       </div>
@@ -650,103 +503,73 @@ function ShareModal({ recipe, user, allRecipes, onClose }) {
   );
 }
 
-// ─── RECIPE MODAL ─────────────────────────────────────────────────────────────
-function RecipeModal({ recipe, onClose, onShare, onEdit, onDelete, onPhotoUpload, servingMultiplier, setServingMultiplier, scaleIngredient, uploadingPhoto, justScanned, onDismissScanNotice }) {
+// ─── RECIPE PAGE ──────────────────────────────────────────────────────────────
+function RecipeModal({ recipe, onClose, onShare, onEdit, onPhotoUpload, servingMultiplier, setServingMultiplier, scaleIngredient, uploadingPhoto, justScanned, onDismissScanNotice }) {
   const photoInputRef = useRef(null);
-  const scaledServings = Math.round(recipe.servings * servingMultiplier * 10) / 10;
+  const [view, setView] = useState("Ingredients");
+  const servings = recipe.servings ? Math.round(recipe.servings * servingMultiplier * 10) / 10 : null;
+  const meta = [
+    servings && `Serves ${servings}`,
+    recipe.prepTime && `Prep ${recipe.prepTime}`,
+    recipe.cookTime && `Cook ${recipe.cookTime}`,
+  ].filter(Boolean).join(" · ");
+  const pill = (on) => ({flex:1,minHeight:44,borderRadius:22,border:0,fontSize:"0.95rem",fontWeight:700,cursor:"pointer",background:on?B.accent:B.chip,color:on?"#FFFFFF":B.ink});
+  const card = {background:B.card,borderRadius:22,padding:"4px 18px",listStyle:"none"};
+
   return (
-    <div style={S.overlay} onClick={e=>e.target===e.currentTarget&&onClose()}>
-      <div style={S.recipeModal}>
-        {recipe.photo_url && (
-          <div style={{width:"100%", height:220, background:`url(${recipe.photo_url}) center/cover`, position:"relative", borderBottom:`1px solid ${B.smoke}`}}>
-            <div style={{position:"absolute", inset:0, background:"linear-gradient(to bottom, transparent 40%, rgba(17,17,17,0.7) 100%)"}} />
-          </div>
-        )}
-        <div style={{background:B.graphite,padding:"24px 28px 20px",display:"flex",alignItems:"flex-start",gap:16,borderBottom:`1px solid ${B.smoke}`,flexWrap:"wrap"}}>
-          <div style={{fontSize:"2.6rem",flexShrink:0}}>{recipe.image}</div>
-          <div style={{flex:1, minWidth:200}}>
-            <div style={{fontFamily:"'Cormorant Garamond',serif",fontSize:"1.7rem",fontWeight:300,color:B.white,lineHeight:1.1,marginBottom:10}}>{recipe.title}</div>
-            <div style={{display:"flex",gap:8,flexWrap:"wrap",marginBottom:8}}>
-              {recipe.prepTime && <span style={{fontSize:"0.7rem",color:B.silver,border:`1px solid ${B.smoke}`,padding:"4px 10px",borderRadius:2}}>Prep {recipe.prepTime}</span>}
-              {recipe.cookTime && <span style={{fontSize:"0.7rem",color:B.silver,border:`1px solid ${B.smoke}`,padding:"4px 10px",borderRadius:2}}>Cook {recipe.cookTime}</span>}
-              <span style={{fontSize:"0.7rem",color:B.silver,border:`1px solid ${B.smoke}`,padding:"4px 10px",borderRadius:2}}>Serves {scaledServings}</span>
-            </div>
-            <div style={{display:"flex",gap:8,flexWrap:"wrap"}}>
-              {recipe.tags?.map(t=><span key={t} style={{fontSize:"0.62rem",color:B.mid,letterSpacing:"0.08em"}}>#{t}</span>)}
-            </div>
-          </div>
-          <div style={{display:"flex",gap:6,flexShrink:0,flexWrap:"wrap"}}>
-            <button style={S.goldBtnSm} onClick={()=>onShare(recipe)}>Share</button>
-            <button onClick={()=>onEdit(recipe)} style={{...S.goldBtnSm, background:"none", color:B.gold, border:`1px solid ${B.gold}`}}>Edit</button>
-            <button onClick={()=>onDelete(recipe)} style={{...S.goldBtnSm, background:"none", color:"#C66", border:`1px solid #7A1515`}}>Delete</button>
-            <button style={S.xBtn} onClick={onClose}>✕</button>
+    <div style={{position:"fixed",inset:0,zIndex:60,background:B.bg,color:B.ink,overflowY:"auto"}}>
+      <div style={{maxWidth:640,margin:"0 auto",padding:"calc(env(safe-area-inset-top,0px) + 12px) 20px 48px",display:"flex",flexDirection:"column",gap:14}}>
+        <div style={{display:"flex",justifyContent:"space-between",gap:8}}>
+          <button onClick={onClose} style={{minHeight:44,border:0,background:"none",fontSize:"0.95rem",fontWeight:700,color:B.accent,cursor:"pointer"}}>Back</button>
+          <div style={{display:"flex",gap:8}}>
+            <button onClick={()=>onShare(recipe)} style={{...pill(false),flex:"0 0 76px"}}>Share</button>
+            <button onClick={()=>onEdit(recipe)} style={{...pill(false),flex:"0 0 76px"}}>Edit</button>
           </div>
         </div>
+        {recipe.photo_url && <div style={{height:220,borderRadius:22,background:`url(${recipe.photo_url}) center/cover`}}/>}
+        <div>
+          <h1 style={{fontFamily:SERIF,fontWeight:500,fontSize:"2rem",lineHeight:1.15}}>{recipe.title}</h1>
+          {meta && <div style={{fontSize:"0.9rem",color:B.soft,marginTop:6}}>{meta}</div>}
+        </div>
         {justScanned && (
-          <div style={{padding:"14px 22px", background:"rgba(201,168,76,0.08)", borderBottom:`1px solid rgba(201,168,76,0.2)`, display:"flex", alignItems:"flex-start", gap:12}}>
-            <div style={{flex:1, fontSize:"0.82rem", color:B.goldL, fontWeight:300, lineHeight:1.5}}>
-              <strong style={{color:B.gold, fontWeight:600}}>Recipe scanned!</strong> Please review for accuracy. Tap <strong style={{color:B.gold}}>Edit</strong> to fix anything that looks off.
-            </div>
-            <button onClick={onDismissScanNotice} style={{background:"none", border:"none", color:B.mid, fontSize:"1.2rem", cursor:"pointer", padding:"0 4px", flexShrink:0, lineHeight:1}}>×</button>
+          <div style={{padding:"12px 16px",background:B.goldBg,borderRadius:16,display:"flex",gap:10,fontSize:"0.9rem",lineHeight:1.5}}>
+            <div style={{flex:1}}>Recipe scanned. Check it for accuracy, and tap <strong>Edit</strong> to fix anything.</div>
+            <button onClick={onDismissScanNotice} aria-label="Dismiss" style={{background:"none",border:0,color:B.soft,fontSize:"1.3rem",cursor:"pointer"}}>×</button>
           </div>
         )}
-        {!recipe.photo_url && (
-          <div style={{padding:"14px 28px", background:B.charcoal, borderBottom:`1px solid ${B.smoke}`, textAlign:"center"}}>
-            <input type="file" accept="image/*" ref={photoInputRef} style={{display:"none"}} onChange={(e)=>{ if(e.target.files[0]) onPhotoUpload(recipe.id, e.target.files[0]); e.target.value=""; }} />
-            <button onClick={()=>photoInputRef.current?.click()} disabled={uploadingPhoto} style={{padding:"8px 20px", background:"none", color:B.gold, border:`1px dashed ${B.goldBd}`, borderRadius:3, fontSize:"0.74rem", cursor:"pointer", fontFamily:"'Jost',sans-serif", letterSpacing:"0.08em"}}>
-              {uploadingPhoto ? "Uploading..." : "Add Finished Dish Photo"}
-            </button>
-          </div>
+        <div style={{display:"flex",gap:8}}>
+          {[0.5,1,2,3].map(m=>(
+            <button key={m} onClick={()=>setServingMultiplier(m)} style={pill(servingMultiplier===m)}>{m===0.5?"½x":`${m}x`}</button>
+          ))}
+        </div>
+        <div style={{display:"flex",gap:8}}>
+          {["Ingredients","Steps"].map(v=>(
+            <button key={v} onClick={()=>setView(v)} style={pill(view===v)}>{v}</button>
+          ))}
+        </div>
+        {view==="Ingredients" ? (
+          <ul style={card}>
+            {(recipe.ingredients||[]).map((ing,i)=>(
+              <li key={i} style={{padding:"11px 0",borderTop:i?`1px solid ${B.line}`:"none",lineHeight:1.4}}>{scaleIngredient(ing, servingMultiplier)}</li>
+            ))}
+          </ul>
+        ) : (
+          <ol style={card}>
+            {(recipe.instructions||[]).map((step,i)=>(
+              <li key={i} style={{display:"flex",gap:14,padding:"14px 0",borderTop:i?`1px solid ${B.line}`:"none",lineHeight:1.6}}>
+                <span style={{fontFamily:SERIF,fontSize:"1.2rem",color:B.accent,minWidth:22}}>{i+1}</span>
+                <span>{step}</span>
+              </li>
+            ))}
+          </ol>
         )}
-        <div style={{padding:"20px 28px 32px",overflowY:"auto"}}>
-          <div style={{display:"flex", alignItems:"center", justifyContent:"space-between", marginBottom:22, paddingBottom:16, borderBottom:`1px solid ${B.graphite}`, gap:10, flexWrap:"wrap"}}>
-            <div style={{fontSize:"0.66rem", letterSpacing:"0.14em", textTransform:"uppercase", color:B.gold}}>Scale Recipe</div>
-            <div style={{display:"flex", gap:4, background:B.charcoal, borderRadius:4, padding:3}}>
-              {[0.5, 1, 2, 3].map(m => (
-                <button key={m} onClick={()=>setServingMultiplier(m)} style={{padding:"6px 14px", background:servingMultiplier===m?B.gold:"transparent", color:servingMultiplier===m?B.black:B.silver, border:"none", borderRadius:3, fontSize:"0.72rem", fontWeight:servingMultiplier===m?600:400, cursor:"pointer", fontFamily:"'Jost',sans-serif", transition:"all 0.15s"}}>
-                  {m === 0.5 ? "1/2x" : `${m}x`}
-                </button>
-              ))}
-            </div>
-          </div>
-          <div style={{marginBottom:24}}>
-            <div style={S.secLabel}>Ingredients</div>
-            <ul style={{listStyle:"none"}}>
-              {recipe.ingredients.map((ing,i)=>(
-                <li key={i} style={{padding:"9px 0",borderBottom:`1px solid ${B.graphite}`,fontSize:"0.9rem",color:B.fog,display:"flex",gap:14,alignItems:"center"}}>
-                  <span style={{width:4,height:4,borderRadius:"50%",background:B.gold,flexShrink:0,display:"inline-block"}}></span>
-                  {scaleIngredient(ing, servingMultiplier)}
-                </li>
-              ))}
-            </ul>
-          </div>
-          <div style={{marginBottom:24}}>
-            <div style={S.secLabel}>Instructions</div>
-            <ol style={{listStyle:"none"}}>
-              {recipe.instructions.map((step,i)=>(
-                <li key={i} style={{display:"flex",gap:18,padding:"12px 0",borderBottom:`1px solid ${B.graphite}`,fontSize:"0.92rem",color:B.fog,lineHeight:1.7}}>
-                  <span style={{fontFamily:"'Cormorant Garamond',serif",fontSize:"1.3rem",color:B.gold,minWidth:22,lineHeight:1}}>{i+1}</span>
-                  <span>{step}</span>
-                </li>
-              ))}
-            </ol>
-          </div>
-          {recipe.notes && (
-            <div style={{borderLeft:`2px solid ${B.gold}`,padding:"12px 18px",fontSize:"0.88rem",color:B.silver,fontStyle:"italic",background:"rgba(201,168,76,0.04)"}}>
-              {recipe.notes}
-            </div>
-          )}
-          {recipe.photo_url && (
-            <div style={{marginTop:22, textAlign:"center"}}>
-              <input type="file" accept="image/*" ref={photoInputRef} style={{display:"none"}} onChange={(e)=>{ if(e.target.files[0]) onPhotoUpload(recipe.id, e.target.files[0]); e.target.value=""; }} />
-              <button onClick={()=>photoInputRef.current?.click()} disabled={uploadingPhoto} style={{padding:"8px 20px", background:"none", color:B.mid, border:`1px solid ${B.graphite}`, borderRadius:3, fontSize:"0.72rem", cursor:"pointer", fontFamily:"'Jost',sans-serif"}}>
-                {uploadingPhoto ? "Uploading..." : "Replace Photo"}
-              </button>
-            </div>
-          )}
-          <div style={{marginTop:28, paddingTop:18, borderTop:`1px solid ${B.graphite}`, fontSize:"0.68rem", color:B.mid, textAlign:"center", lineHeight:1.6, fontStyle:"italic"}}>
-            Always review recipes for accuracy before cooking. Check for allergens and dietary restrictions.
-          </div>
+        {recipe.notes && <div style={{background:B.chip,borderRadius:18,padding:"14px 18px",fontSize:"0.95rem",lineHeight:1.6}}>{recipe.notes}</div>}
+        <input type="file" accept="image/*" ref={photoInputRef} style={{display:"none"}} onChange={(e)=>{ if(e.target.files[0]) onPhotoUpload(recipe.id, e.target.files[0]); e.target.value=""; }}/>
+        <button onClick={()=>photoInputRef.current?.click()} disabled={uploadingPhoto} style={{minHeight:44,borderRadius:22,background:"none",border:`1px dashed ${B.goldD}`,color:B.accent,fontWeight:700,cursor:"pointer"}}>
+          {uploadingPhoto ? "Uploading…" : recipe.photo_url ? "Replace photo" : "Add a photo of the finished dish"}
+        </button>
+        <div style={{fontSize:"0.78rem",color:B.soft,textAlign:"center",lineHeight:1.6}}>
+          Review recipes for accuracy before cooking. Check for allergens and dietary restrictions.
         </div>
       </div>
     </div>
@@ -754,7 +577,7 @@ function RecipeModal({ recipe, onClose, onShare, onEdit, onDelete, onPhotoUpload
 }
 
 // ─── EDIT RECIPE MODAL ────────────────────────────────────────────────────────
-function EditRecipeModal({ recipe, onClose, onSave }) {
+function EditRecipeModal({ recipe, onClose, onSave, onDelete }) {
   const [form, setForm] = useState({
     title: recipe.title || "",
     category: recipe.category || "Dinner",
@@ -786,8 +609,8 @@ function EditRecipeModal({ recipe, onClose, onSave }) {
 
   const inputStyle = {
     width:"100%", padding:"10px 12px", background:B.charcoal, color:B.fog,
-    border:`1px solid ${B.smoke}`, borderRadius:3, fontSize:"0.86rem",
-    fontFamily:"'Jost',sans-serif", boxSizing:"border-box", outline:"none"
+    border:`1px solid ${B.smoke}`, borderRadius:14, fontSize:"1rem",
+    fontFamily:"'Nunito Sans',sans-serif", boxSizing:"border-box", outline:"none"
   };
   const labelStyle = {
     display:"block", fontSize:"0.64rem", letterSpacing:"0.14em",
@@ -798,7 +621,7 @@ function EditRecipeModal({ recipe, onClose, onSave }) {
     <div style={S.overlay} onClick={e=>e.target===e.currentTarget&&onClose()}>
       <div style={{...S.shareBox, maxWidth:600, maxHeight:"90vh", overflowY:"auto"}}>
         <div style={{padding:"20px 28px", borderBottom:`1px solid ${B.smoke}`, display:"flex", justifyContent:"space-between", alignItems:"center", position:"sticky", top:0, background:B.graphite, zIndex:1}}>
-          <div style={{color:B.white, fontFamily:"'Cormorant Garamond',serif", fontSize:"1.4rem", fontWeight:300}}>Edit Recipe</div>
+          <div style={{color:B.white, fontFamily:"'Fraunces',Georgia,serif", fontSize:"1.4rem", fontWeight:300}}>Edit Recipe</div>
           <button onClick={onClose} style={{background:"none", border:"none", color:B.silver, fontSize:"1.4rem", cursor:"pointer"}}>×</button>
         </div>
         <div style={{padding:"24px 28px"}}>
@@ -849,9 +672,10 @@ function EditRecipeModal({ recipe, onClose, onSave }) {
             <textarea style={{...inputStyle, minHeight:70, resize:"vertical"}} value={form.notes} onChange={e=>setForm({...form,notes:e.target.value})} placeholder="Any special notes..." />
           </div>
           <div style={{display:"flex", gap:10}}>
-            <button onClick={onClose} style={{flex:1, padding:"12px", background:"none", color:B.silver, border:`1px solid ${B.smoke}`, borderRadius:3, fontSize:"0.8rem", cursor:"pointer", fontFamily:"'Jost',sans-serif"}}>Cancel</button>
-            <button onClick={handleSave} style={{flex:1, padding:"12px", background:B.gold, color:B.black, border:"none", borderRadius:3, fontSize:"0.8rem", fontWeight:600, cursor:"pointer", fontFamily:"'Jost',sans-serif"}}>Save Changes</button>
+            <button onClick={onClose} style={{flex:1, padding:"12px", background:"none", color:B.silver, border:`1px solid ${B.smoke}`, borderRadius:14, fontSize:"0.8rem", cursor:"pointer", fontFamily:"'Nunito Sans',sans-serif"}}>Cancel</button>
+            <button onClick={handleSave} style={{flex:1, padding:"12px", background:B.gold, color:B.black, border:"none", borderRadius:14, fontSize:"0.8rem", fontWeight:600, cursor:"pointer", fontFamily:"'Nunito Sans',sans-serif"}}>Save Changes</button>
           </div>
+          <button onClick={()=>onDelete(recipe)} style={{width:"100%",minHeight:44,marginTop:14,background:"none",border:0,color:"#9C3B25",fontWeight:700,cursor:"pointer"}}>Delete recipe</button>
         </div>
       </div>
     </div>
@@ -864,15 +688,15 @@ function DeleteRecipeModal({ recipe, onClose, onConfirm }) {
     <div style={S.overlay} onClick={e=>e.target===e.currentTarget&&onClose()}>
       <div style={{...S.shareBox, maxWidth:420}}>
         <div style={{padding:"32px 28px 20px", textAlign:"center"}}>
-          <div style={{color:B.white, fontFamily:"'Cormorant Garamond',serif", fontSize:"1.6rem", fontWeight:300, marginBottom:10}}>Delete Recipe?</div>
+          <div style={{color:B.white, fontFamily:"'Fraunces',Georgia,serif", fontSize:"1.6rem", fontWeight:300, marginBottom:10}}>Delete Recipe?</div>
           <div style={{color:B.silver, fontSize:"0.88rem", lineHeight:1.5, marginBottom:6}}>
             This will permanently remove <strong style={{color:B.white}}>{recipe.title}</strong> from your collection.
           </div>
           <div style={{color:B.mid, fontSize:"0.76rem", fontStyle:"italic"}}>This action cannot be undone.</div>
         </div>
         <div style={{padding:"0 28px 28px", display:"flex", gap:10}}>
-          <button onClick={onClose} style={{flex:1, padding:"12px", background:"none", color:B.silver, border:`1px solid ${B.smoke}`, borderRadius:3, fontSize:"0.8rem", cursor:"pointer", fontFamily:"'Jost',sans-serif"}}>Cancel</button>
-          <button onClick={()=>onConfirm(recipe)} style={{flex:1, padding:"12px", background:"#7A1515", color:B.white, border:"none", borderRadius:3, fontSize:"0.8rem", fontWeight:600, cursor:"pointer", fontFamily:"'Jost',sans-serif"}}>Delete</button>
+          <button onClick={onClose} style={{flex:1, padding:"12px", background:"none", color:B.silver, border:`1px solid ${B.smoke}`, borderRadius:14, fontSize:"0.8rem", cursor:"pointer", fontFamily:"'Nunito Sans',sans-serif"}}>Cancel</button>
+          <button onClick={()=>onConfirm(recipe)} style={{flex:1, padding:"12px", background:"#7A1515", color:B.white, border:"none", borderRadius:14, fontSize:"0.8rem", fontWeight:600, cursor:"pointer", fontFamily:"'Nunito Sans',sans-serif"}}>Delete</button>
         </div>
       </div>
     </div>
@@ -889,7 +713,7 @@ function UpgradeModal({ onClose, onUpgrade, recipeCount }) {
             <SprigMark size={44}/>
           </div>
           <div style={{fontSize:"0.6rem",letterSpacing:"0.3em",textTransform:"uppercase",color:B.gold,marginBottom:10}}>Gathered Pro</div>
-          <div style={{fontFamily:"'Cormorant Garamond',serif",fontSize:"2rem",fontWeight:300,color:B.white,lineHeight:1.15,marginBottom:12}}>
+          <div style={{fontFamily:"'Fraunces',Georgia,serif",fontSize:"2rem",fontWeight:300,color:B.white,lineHeight:1.15,marginBottom:12}}>
             Every recipe<br/>worth keeping.
           </div>
           <div style={{fontSize:"0.84rem",color:B.silver,fontWeight:300,lineHeight:1.7}}>
@@ -900,7 +724,7 @@ function UpgradeModal({ onClose, onUpgrade, recipeCount }) {
         </div>
         <div style={{padding:"24px 32px"}}>
           <div style={{display:"flex",alignItems:"baseline",justifyContent:"center",gap:6,marginBottom:22}}>
-            <span style={{fontFamily:"'Cormorant Garamond',serif",fontSize:"3rem",color:B.gold,lineHeight:1,fontWeight:300}}>$9.99</span>
+            <span style={{fontFamily:"'Fraunces',Georgia,serif",fontSize:"3rem",color:B.gold,lineHeight:1,fontWeight:300}}>$9.99</span>
             <span style={{fontSize:"0.82rem",color:B.mid}}>/month</span>
           </div>
           <div style={{display:"flex",flexDirection:"column",gap:10,marginBottom:24}}>
@@ -916,10 +740,10 @@ function UpgradeModal({ onClose, onUpgrade, recipeCount }) {
               </div>
             ))}
           </div>
-          <button onClick={onUpgrade} style={{width:"100%",padding:"14px",background:B.gold,color:B.black,border:"none",borderRadius:3,fontSize:"0.84rem",fontWeight:600,letterSpacing:"0.12em",textTransform:"uppercase",cursor:"pointer",marginBottom:10,fontFamily:"'Jost',sans-serif"}}>
+          <button onClick={onUpgrade} style={{width:"100%",padding:"14px",background:B.gold,color:B.black,border:"none",borderRadius:14,fontSize:"0.84rem",fontWeight:600,letterSpacing:"0.12em",textTransform:"uppercase",cursor:"pointer",marginBottom:10,fontFamily:"'Nunito Sans',sans-serif"}}>
             Upgrade to Pro
           </button>
-          <button onClick={onClose} style={{width:"100%",padding:"10px",background:"none",color:B.mid,border:"none",fontSize:"0.76rem",cursor:"pointer",fontFamily:"'Jost',sans-serif"}}>
+          <button onClick={onClose} style={{width:"100%",padding:"10px",background:"none",color:B.mid,border:"none",fontSize:"0.76rem",cursor:"pointer",fontFamily:"'Nunito Sans',sans-serif"}}>
             Maybe later
           </button>
         </div>
@@ -928,93 +752,14 @@ function UpgradeModal({ onClose, onUpgrade, recipeCount }) {
   );
 }
 
-// ─── MEAL PLANNER TAB ─────────────────────────────────────────────────────────
-function MealPlannerTab({ recipes }) {
-  const today = new Date();
-  const dow = ["SUN","MON","TUE","WED","THU","FRI","SAT"];
-  const sow = new Date(today); sow.setDate(today.getDate()-today.getDay());
-  const week = Array.from({length:7},(_,i)=>{ const d=new Date(sow); d.setDate(sow.getDate()+i); return d; });
-  const groceryPreview = {
-    "Meat & Seafood": ["3 lb chuck roast","1 lb ground chicken"],
-    "Produce": ["4 carrots","4 potatoes","1 onion","1 lemon"],
-    "Dairy & Refrigerated": ["3/4 cup heavy cream","6 tbsp butter"],
-    "Pantry & Dry Goods": ["2 cups all-purpose flour","1/3 cup sugar","2 cups beef broth"],
-    "Spices & Staples": ["Salt & pepper","1 tbsp baking powder","2 tbsp oil"],
-  };
+// ─── PLAN TAB ─────────────────────────────────────────────────────────────────
+function PlanTab() {
   return (
-    <div style={{padding:"40px",maxWidth:1400,margin:"0 auto"}}>
-      <div style={{background:B.charcoal,border:`1px solid ${B.goldBd}`,borderRadius:6,marginBottom:44}}>
-        <div style={{padding:"36px 44px"}}>
-          <div style={{display:"inline-block",fontSize:"0.6rem",letterSpacing:"0.3em",color:B.gold,border:`1px solid ${B.goldD}`,padding:"4px 14px",borderRadius:2,marginBottom:16,textTransform:"uppercase"}}>Coming in V2</div>
-          <div style={{fontFamily:"'Cormorant Garamond',serif",fontSize:"2.5rem",fontWeight:300,color:B.white,marginBottom:10}}>Meal Planner + Smart Grocery List</div>
-          <div style={{fontSize:"0.88rem",color:B.silver,fontWeight:300,lineHeight:1.8,marginBottom:30,maxWidth:640}}>
-            Plan your week by dropping recipes onto any day. Gathered builds your grocery list automatically — ingredients combined, quantities scaled, grouped by aisle.
-          </div>
-          <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fill,minmax(270px,1fr))",gap:10}}>
-            {[
-              ["Drag and drop recipes onto any day or week"],
-              ["Export meal plan to Apple or Google Calendar"],
-              ["AI grocery list — combined, scaled and aisle-sorted"],
-              ["Send list to phone Reminders or via SMS"],
-            ].map(([txt])=>(
-              <div key={txt} style={{display:"flex",alignItems:"center",gap:14,background:B.graphite,padding:"12px 18px",borderRadius:3}}>
-                <span style={{fontSize:"0.83rem",color:B.fog,fontWeight:300}}>{txt}</span>
-              </div>
-            ))}
-          </div>
-        </div>
-      </div>
-      <div style={{display:"grid",gridTemplateColumns:"1fr 320px",gap:28,marginBottom:36}}>
-        <div>
-          <div style={{fontSize:"0.6rem",letterSpacing:"0.28em",textTransform:"uppercase",color:B.mid,marginBottom:14}}>
-            Preview — Week of {today.toLocaleDateString("en-US",{month:"long",day:"numeric"}).toUpperCase()}
-          </div>
-          <div style={{display:"grid",gridTemplateColumns:"repeat(7,1fr)",gap:6,marginBottom:20}}>
-            {week.map((d,i)=>{
-              const isT = d.toDateString()===today.toDateString();
-              return (
-                <div key={i} style={{background:B.charcoal,border:`1px solid ${isT?B.goldD:B.smoke}`,borderRadius:3,overflow:"hidden",opacity:isT?1:0.6}}>
-                  <div style={{padding:"8px 6px",borderBottom:`1px solid ${B.smoke}`,textAlign:"center"}}>
-                    <div style={{fontSize:"0.52rem",letterSpacing:"0.18em",textTransform:"uppercase",color:isT?B.gold:B.mid,marginBottom:3}}>{dow[i]}</div>
-                    <div style={{fontFamily:"'Cormorant Garamond',serif",fontSize:"1.3rem",color:isT?B.white:B.silver,lineHeight:1}}>{d.getDate()}</div>
-                  </div>
-                  <div style={{padding:"6px 5px"}}>
-                    {["Breakfast","Lunch","Dinner"].map(m=>(
-                      <div key={m} style={{marginBottom:4}}>
-                        <div style={{fontSize:"0.48rem",letterSpacing:"0.12em",textTransform:"uppercase",color:B.mid,marginBottom:2}}>{m}</div>
-                        <div style={{background:B.graphite,borderRadius:2,height:28,display:"flex",alignItems:"center",justifyContent:"center",border:`1px dashed ${B.smoke}`}}>
-                          <span style={{color:B.smoke,fontSize:"0.75rem"}}>+</span>
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-        </div>
-        <div>
-          <div style={{fontSize:"0.6rem",letterSpacing:"0.28em",textTransform:"uppercase",color:B.mid,marginBottom:14}}>AI Grocery List — Preview</div>
-          <div style={{background:B.charcoal,border:`1px solid ${B.smoke}`,borderRadius:6,overflow:"hidden"}}>
-            <div style={{padding:"14px 18px",borderBottom:`1px solid ${B.smoke}`}}>
-              <div style={{fontFamily:"'Cormorant Garamond',serif",fontSize:"1.05rem",color:B.white}}>This Week's List</div>
-              <div style={{fontSize:"0.68rem",color:B.mid,marginTop:2}}>Demo preview</div>
-            </div>
-            <div style={{maxHeight:340,overflowY:"auto"}}>
-              {Object.entries(groceryPreview).map(([aisle,items])=>(
-                <div key={aisle} style={{borderBottom:`1px solid ${B.graphite}`}}>
-                  <div style={{padding:"8px 18px 4px",fontSize:"0.65rem",letterSpacing:"0.15em",textTransform:"uppercase",color:B.gold,background:B.graphite}}>{aisle}</div>
-                  {items.map((item,i)=>(
-                    <div key={i} style={{display:"flex",alignItems:"center",gap:10,padding:"7px 18px",borderBottom:`1px solid ${B.graphite}`}}>
-                      <div style={{width:14,height:14,border:`1px solid ${B.smoke}`,borderRadius:2,flexShrink:0}}/>
-                      <span style={{fontSize:"0.82rem",color:B.fog,fontWeight:300}}>{item}</span>
-                    </div>
-                  ))}
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
+    <div>
+      <h1 style={{fontFamily:SERIF,fontWeight:500,fontSize:"2rem",marginBottom:14}}>Meal plan</h1>
+      <div style={{background:B.card,borderRadius:22,padding:22,lineHeight:1.7}}>
+        <div style={{fontWeight:700,marginBottom:6}}>Coming soon.</div>
+        <div style={{color:B.soft}}>Pick recipes for the week and get one grocery list, with quantities combined and sorted by aisle.</div>
       </div>
     </div>
   );
@@ -1034,12 +779,11 @@ export default function App() {
   const [justScanned, setJustScanned] = useState(false);
   const [loadingAuth, setLoadingAuth] = useState(true);
   const [loadingRecipes, setLoadingRecipes] = useState(false);
-  const [tab, setTab] = useState("Collection");
+  const [tab, setTab] = useState("Recipes");
   const [cat, setCat] = useState("All");
   const [search, setSearch] = useState("");
   const [selected, setSelected] = useState(null);
   const [shareTarget, setShareTarget] = useState(null);
-  const [sidebarOpen, setSidebarOpen] = useState(false);
   const [uploading, setUploading] = useState(false);
   const [toast, setToast] = useState(null);
   const fileRef = useRef();
@@ -1176,7 +920,8 @@ export default function App() {
 
   const handleSignOut = async () => {
     await supabase.auth.signOut();
-    setSidebarOpen(false);
+    setSelected(null);
+    setTab("Recipes");
   };
 
   const handleDeleteRecipe = async (recipe) => {
@@ -1232,6 +977,14 @@ export default function App() {
     photo_url: r.photo_url || null,
   });
 
+  // The free plan includes FREE_RECIPE_LIMIT recipes.
+  const addRecipe = () => {
+    if (!isPro && recipes.length >= FREE_RECIPE_LIMIT) return setShowUpgrade(true);
+    fileRef.current?.click();
+  };
+
+  const openEbook = () => window.open(URL.createObjectURL(new Blob([makeEbook(user,recipes.map(normalize))],{type:"text/html"})),"_blank");
+
   const filtered = recipes.map(normalize).filter(r => {
     const mc = cat==="All" || r.category===cat;
     const mq = !search || r.title?.toLowerCase().includes(search.toLowerCase()) || r.tags?.some(t=>t?.toLowerCase().includes(search.toLowerCase()));
@@ -1241,184 +994,100 @@ export default function App() {
   if (loadingAuth) return (
     <>
       <style>{CSS}</style>
-      <div style={{minHeight:"100vh",background:B.black,display:"flex",alignItems:"center",justifyContent:"center",flexDirection:"column",gap:20}}>
+      <div style={{minHeight:"100vh",background:B.bg,display:"flex",alignItems:"center",justifyContent:"center",flexDirection:"column",gap:20}}>
         <SprigMark size={48}/>
-        <div style={{fontSize:"0.7rem",letterSpacing:"0.3em",textTransform:"uppercase",color:B.mid}}>Loading Gathered…</div>
+        <div style={{color:B.soft}}>Loading Gathered…</div>
       </div>
     </>
   );
 
   if (!session) return <AuthScreen onAuth={loadUser}/>;
 
+  const meta = (r) => [r.prepTime && `${r.prepTime} prep`, r.servings && `Serves ${r.servings}`].filter(Boolean).join(" · ") || r.category;
+  const chip = (on) => ({flex:"0 0 auto",minHeight:40,padding:"0 18px",borderRadius:20,border:0,fontWeight:700,fontSize:"0.9rem",cursor:"pointer",background:on?B.accent:B.chip,color:on?"#FFFFFF":B.ink});
+  const row = {width:"100%",minHeight:52,textAlign:"left",padding:"0 20px",background:B.card,border:0,borderRadius:18,fontSize:"1rem",fontWeight:700,color:B.ink,cursor:"pointer"};
+  const navBtn = (name) => (
+    <button key={name} onClick={()=>setTab(name)} aria-current={tab===name?"page":undefined} style={{minWidth:72,minHeight:48,border:0,background:"none",fontSize:"0.85rem",fontWeight:tab===name?700:500,color:tab===name?B.accent:B.soft,cursor:"pointer"}}>{name}</button>
+  );
+
   return (
     <>
       <style>{CSS}</style>
-      <div style={{minHeight:"100dvh",display:"flex",flexDirection:"column",background:B.black}}>
-        <header style={{minHeight:58,borderBottom:`1px solid ${B.graphite}`,display:"flex",alignItems:"center",padding:"12px 24px",flexShrink:0,gap:16}}>
-          <button onClick={()=>setSidebarOpen(o=>!o)}
-            style={{background:"none",border:"none",cursor:"pointer",padding:"6px 8px",display:"flex",flexDirection:"column",gap:5,flexShrink:0}}
-            aria-label="Menu">
-            <span style={{display:"block",width:20,height:1.5,background:sidebarOpen?B.gold:B.silver,transition:"all 0.25s",transform:sidebarOpen?"rotate(45deg) translate(4px,4.5px)":"none"}}/>
-            <span style={{display:"block",width:20,height:1.5,background:sidebarOpen?B.gold:B.silver,transition:"all 0.25s",opacity:sidebarOpen?0:1}}/>
-            <span style={{display:"block",width:20,height:1.5,background:sidebarOpen?B.gold:B.silver,transition:"all 0.25s",transform:sidebarOpen?"rotate(-45deg) translate(4px,-4.5px)":"none"}}/>
-          </button>
-          <div style={{display:"flex",alignItems:"center",gap:10}}>
-            <SprigMark size={18}/>
-            <span style={{fontFamily:"'Cormorant Garamond',serif",fontSize:"1.1rem",letterSpacing:"0.06em",color:B.white}}>{APP_NAME}</span>
+      <div style={{minHeight:"100dvh",background:B.bg,color:B.ink}}>
+        <main style={{maxWidth:900,margin:"0 auto",padding:"calc(env(safe-area-inset-top,0px) + 16px) 20px 120px"}}>
+          <div style={{display:"flex",alignItems:"center",gap:8,marginBottom:14}}>
+            <SprigMark size={16}/>
+            <span style={{fontFamily:SERIF,fontSize:"1.15rem",color:B.wordmark}}>{APP_NAME}</span>
           </div>
-          <div style={{display:"flex",border:`1px solid ${B.graphite}`,borderRadius:3,overflow:"hidden",marginLeft:"auto"}}>
-            {TABS.map(t=>(
-              <button key={t} onClick={()=>setTab(t)} style={{padding:"7px 14px",background:tab===t?B.gold:"none",color:tab===t?B.black:B.silver,border:"none",fontSize:"0.7rem",letterSpacing:"0.1em",textTransform:"uppercase",cursor:"pointer",fontFamily:"'Jost',sans-serif",fontWeight:tab===t?600:400,transition:"all 0.15s",whiteSpace:"nowrap",flexShrink:0}}>{t}</button>
-            ))}
-          </div>
-          <div style={{display:"flex",alignItems:"center",gap:10,marginLeft:16}}>
-            <div style={{width:30,height:30,borderRadius:"50%",border:`1px solid ${B.gold}`,display:"flex",alignItems:"center",justifyContent:"center",fontSize:"0.68rem",color:B.gold,fontWeight:600}}>{user?.avatar}</div>
-            <div style={{fontSize:"0.8rem",color:B.silver}}>{user?.name}</div>
-          </div>
-        </header>
 
-        <div style={{flex:1,display:"flex",overflow:"hidden",position:"relative"}}>
-          {tab==="Collection" ? (
+          {tab==="Recipes" && (
             <>
-              {sidebarOpen && (
-                <div onClick={()=>setSidebarOpen(false)}
-                  style={{position:"fixed",inset:0,top:58,background:"rgba(0,0,0,0.6)",zIndex:40,backdropFilter:"blur(2px)"}}/>
-              )}
-              <aside style={{
-                position:"fixed",top:"58px",left:0,bottom:0,width:196,
-                background:B.charcoal,borderRight:`1px solid ${B.graphite}`,
-                display:"flex",flexDirection:"column",zIndex:50,
-                transform:sidebarOpen?"translateX(0)":"translateX(-100%)",
-                transition:"transform 0.28s cubic-bezier(0.4,0,0.2,1)",
-                overflowY:"auto",
-                boxShadow:sidebarOpen?"4px 0 28px rgba(0,0,0,0.5)":"none",
-              }}>
-                <div style={{padding:"16px 14px 12px",borderBottom:`1px solid ${B.graphite}`}}>
-                  <div style={{display:"flex",alignItems:"center",gap:10,marginBottom:10}}>
-                    <div style={{width:28,height:28,borderRadius:"50%",border:`1px solid ${B.gold}`,display:"flex",alignItems:"center",justifyContent:"center",fontSize:"0.65rem",color:B.gold,fontWeight:600,flexShrink:0}}>{user?.avatar}</div>
-                    <div style={{flex:1,minWidth:0}}>
-                      <div style={{color:B.white,fontSize:"0.82rem",fontWeight:500}}>{user?.name}</div>
-                      <div style={{color:B.mid,fontSize:"0.64rem",marginTop:1}}>
-                        {recipes.length}{!isPro?`/${FREE_RECIPE_LIMIT}`:""} recipe{recipes.length!==1?"s":""}
-                      </div>
-                    </div>
-                  </div>
-                  <div style={{display:"inline-block",fontSize:"0.56rem",letterSpacing:"0.18em",textTransform:"uppercase",padding:"3px 9px",borderRadius:2,background:isPro?B.gold:"transparent",color:isPro?B.black:B.mid,border:isPro?"none":`1px solid ${B.smoke}`,fontWeight:600}}>
-                    {isPro ? "Pro" : "Free"}
-                  </div>
+              <h1 style={{fontFamily:SERIF,fontWeight:500,fontSize:"2rem",marginBottom:12}}>My recipes</h1>
+              <input aria-label="Search recipes" style={{width:"100%",minHeight:48,padding:"0 20px",background:B.card,border:`1px solid ${B.line}`,borderRadius:24,fontSize:"1rem",color:B.ink,outline:"none"}} placeholder="Search recipes or tags" value={search} onChange={e=>setSearch(e.target.value)}/>
+              <div style={{display:"flex",gap:8,overflowX:"auto",padding:"12px 0 16px"}}>
+                {CATEGORIES.map(c=><button key={c} onClick={()=>setCat(c)} style={chip(cat===c)}>{c}</button>)}
+              </div>
+              {loadingRecipes ? (
+                <div style={{textAlign:"center",padding:"60px 20px",color:B.soft}}>Loading your recipes…</div>
+              ) : filtered.length===0 ? (
+                <div style={{textAlign:"center",padding:"48px 24px",background:B.card,borderRadius:22}}>
+                  <div style={{fontFamily:SERIF,fontSize:"1.4rem",marginBottom:8}}>{recipes.length ? "No matches" : "Nothing gathered yet"}</div>
+                  <div style={{color:B.soft}}>{recipes.length ? "Try another word or category." : "Tap + to scan your first recipe."}</div>
                 </div>
-                <div style={{padding:"14px 12px 8px"}}>
-                  <div style={{fontSize:"0.56rem",letterSpacing:"0.28em",textTransform:"uppercase",color:B.mid,marginBottom:8}}>Categories</div>
-                  {CATEGORIES.map(c=>(
-                    <button key={c} onClick={()=>{ setCat(c); setSidebarOpen(false); }}
-                      style={{display:"block",width:"100%",textAlign:"left",padding:"7px 10px",background:cat===c?"rgba(201,168,76,0.08)":"none",border:"none",fontSize:"0.82rem",color:cat===c?B.gold:B.silver,cursor:"pointer",borderRadius:3,marginBottom:1,fontFamily:"'Jost',sans-serif",borderLeft:cat===c?`2px solid ${B.gold}`:"2px solid transparent",paddingLeft:cat===c?8:10,transition:"all 0.15s"}}>
-                      {c}
+              ) : (
+                <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fill,minmax(160px,1fr))",gap:14}}>
+                  {filtered.map(r=>(
+                    <button key={r.id} onClick={()=>setSelected(normalize(r))} style={{textAlign:"left",background:B.card,border:0,borderRadius:22,overflow:"hidden",cursor:"pointer",padding:0,color:B.ink,boxShadow:"0 4px 16px rgba(59,51,44,0.07)"}}>
+                      <div style={{height:120,background:r.photo_url?`url(${r.photo_url}) center/cover`:B.chip,display:"flex",alignItems:"center",justifyContent:"center",fontSize:"2.8rem"}}>
+                        {!r.photo_url && r.image}
+                      </div>
+                      <div style={{padding:"12px 14px 14px"}}>
+                        <div style={{fontFamily:SERIF,fontSize:"1.05rem",lineHeight:1.25,marginBottom:4}}>{r.title}</div>
+                        <div style={{fontSize:"0.8rem",color:B.soft}}>{meta(r)}</div>
+                      </div>
                     </button>
                   ))}
                 </div>
-                <div style={{height:1,background:B.graphite,margin:"6px 12px 12px"}}/>
-                <div style={{padding:"0 12px 12px"}}>
-                  <div style={{fontSize:"0.56px",letterSpacing:"0.28em",textTransform:"uppercase",color:B.mid,marginBottom:8}}>Actions</div>
-                  <input type="file" accept="image/*" multiple ref={fileRef} style={{display:"none"}} onChange={handleUpload}/>
-                  <button onClick={()=>{ fileRef.current.click(); setSidebarOpen(false); }} disabled={uploading}
-                    style={{width:"100%",padding:"9px 12px",background:B.gold,color:B.black,border:"none",borderRadius:3,fontSize:"0.74rem",fontWeight:600,letterSpacing:"0.08em",cursor:"pointer",marginBottom:7,display:"flex",alignItems:"center",gap:7,fontFamily:"'Jost',sans-serif"}}>
-                    {uploading ? "Scanning…" : "Add Recipe Photos"}
-                  </button>
-                  <button onClick={()=>{ setShareTarget({collection:true}); setSidebarOpen(false); }} disabled={recipes.length===0}
-                    style={{width:"100%",padding:"9px 12px",background:"none",color:B.silver,border:`1px solid ${B.smoke}`,borderRadius:3,fontSize:"0.74rem",letterSpacing:"0.06em",cursor:"pointer",marginBottom:7,fontFamily:"'Jost',sans-serif"}}>
-                    Share Collection
-                  </button>
-                  <button onClick={()=>{ const h=makeEbook(user,recipes.map(normalize)); window.open(URL.createObjectURL(new Blob([h],{type:"text/html"})),"_blank"); setSidebarOpen(false); }} disabled={recipes.length===0}
-                    style={{width:"100%",padding:"9px 12px",background:"none",color:B.gold,border:`1px solid ${B.goldD}`,borderRadius:3,fontSize:"0.74rem",letterSpacing:"0.06em",cursor:"pointer",marginBottom:7,fontFamily:"'Jost',sans-serif"}}>
-                    Generate Ebook
-                  </button>
-                  {isPro ? (
-                    <button onClick={()=>{ handleManageBilling(); setSidebarOpen(false); }}
-                      style={{width:"100%",padding:"9px 12px",background:"none",color:B.silver,border:`1px solid ${B.smoke}`,borderRadius:3,fontSize:"0.74rem",letterSpacing:"0.06em",cursor:"pointer",marginBottom:7,fontFamily:"'Jost',sans-serif"}}>
-                      Manage Billing
-                    </button>
-                  ) : (
-                    <button onClick={()=>{ setSidebarOpen(false); setShowUpgrade(true); }}
-                      style={{width:"100%",padding:"9px 12px",background:B.gold,color:B.black,border:"none",borderRadius:3,fontSize:"0.74rem",fontWeight:600,letterSpacing:"0.08em",cursor:"pointer",marginBottom:7,fontFamily:"'Jost',sans-serif"}}>
-                      Upgrade to Pro
-                    </button>
-                  )}
-                  <button onClick={handleSignOut}
-                    style={{width:"100%",padding:"9px 12px",background:"none",color:B.mid,border:`1px solid ${B.graphite}`,borderRadius:3,fontSize:"0.74rem",letterSpacing:"0.06em",cursor:"pointer",fontFamily:"'Jost',sans-serif"}}>
-                    Sign Out
-                  </button>
-                </div>
-                <div style={{marginTop:"auto",padding:"12px 14px",borderTop:`1px solid ${B.graphite}`,display:"flex",alignItems:"center",justifyContent:"center"}}>
-                  <div style={{textAlign:"center",flex:1}}>
-                    <div style={{fontFamily:"'Cormorant Garamond',serif",fontSize:"1.7rem",color:B.white,lineHeight:1}}>{recipes.length}</div>
-                    <div style={{fontSize:"0.55rem",letterSpacing:"0.14em",textTransform:"uppercase",color:B.mid,marginTop:3}}>Gathered</div>
-                  </div>
-                  <div style={{width:1,height:26,background:B.graphite,margin:"0 10px"}}/>
-                  <div style={{textAlign:"center",flex:1}}>
-                    <div style={{fontFamily:"'Cormorant Garamond',serif",fontSize:"1.7rem",color:B.white,lineHeight:1}}>{[...new Set(recipes.map(r=>r.category))].length}</div>
-                    <div style={{fontSize:"0.55rem",letterSpacing:"0.14em",textTransform:"uppercase",color:B.mid,marginTop:3}}>Categories</div>
-                  </div>
-                </div>
-              </aside>
-
-              <main style={{flex:1,overflowY:"auto",padding:"34px 38px"}}>
-                <div style={{display:"flex",alignItems:"flex-end",justifyContent:"space-between",marginBottom:28,gap:20}}>
-                  <div>
-                    <div style={{fontFamily:"'Cormorant Garamond',serif",fontSize:"2rem",fontWeight:300,color:B.white}}>{cat==="All"?"My Collection":cat}</div>
-                    <div style={{fontSize:"0.73rem",color:B.mid,letterSpacing:"0.08em",marginTop:4}}>{filtered.length} recipe{filtered.length!==1?"s":""} gathered</div>
-                  </div>
-                  <input style={{padding:"10px 18px",background:B.graphite,border:`1px solid ${B.smoke}`,borderRadius:30,fontSize:"0.84rem",color:B.white,outline:"none",width:230,fontFamily:"'Jost',sans-serif"}} placeholder="Search recipes, tags…" value={search} onChange={e=>setSearch(e.target.value)}/>
-                </div>
-                {loadingRecipes ? (
-                  <div style={{textAlign:"center",padding:"100px 20px"}}>
-                    <SprigMark size={40}/>
-                    <div style={{fontSize:"0.78rem",color:B.mid,marginTop:16,letterSpacing:"0.1em"}}>Loading your collection…</div>
-                  </div>
-                ) : filtered.length===0 ? (
-                  <div style={{textAlign:"center",padding:"100px 20px"}}>
-                    <div style={{marginBottom:18,opacity:0.3,display:"flex",justifyContent:"center"}}><SprigMark size={40}/></div>
-                    <div style={{fontFamily:"'Cormorant Garamond',serif",fontSize:"1.7rem",color:B.silver,fontWeight:300,marginBottom:10}}>Nothing gathered yet</div>
-                    <div style={{fontSize:"0.84rem",color:B.mid,fontWeight:300}}>Tap the menu then "Add Recipe Photos" to begin</div>
-                  </div>
-                ) : (
-                  <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fill,minmax(218px,1fr))",gap:14}}>
-                    {filtered.map(r=>(
-                      <div key={r.id} onClick={()=>setSelected(normalize(r))}
-                        onMouseEnter={e=>{ e.currentTarget.style.borderColor=B.gold; e.currentTarget.style.transform="translateY(-2px)"; }}
-                        onMouseLeave={e=>{ e.currentTarget.style.borderColor=B.smoke; e.currentTarget.style.transform="none"; }}
-                        style={{background:B.charcoal,border:`1px solid ${B.smoke}`,borderRadius:4,overflow:"hidden",cursor:"pointer",transition:"all 0.2s"}}>
-                        <div style={{background: r.photo_url ? `url(${r.photo_url}) center/cover` : B.graphite, padding:"22px 18px", position:"relative", minHeight: r.photo_url ? 140 : 92, display:"flex", alignItems:"center", justifyContent:"center"}}>
-                          {!r.photo_url && <span style={{fontSize:"2.6rem"}}>{r.image}</span>}
-                          {r.photo_url && <div style={{position:"absolute", inset:0, background:"linear-gradient(to bottom, rgba(0,0,0,0.1) 0%, rgba(17,17,17,0.6) 100%)"}}/>}
-                          <div style={{position:"absolute",top:10,right:10,fontSize:"0.58rem",letterSpacing:"0.18em",textTransform:"uppercase",color:B.gold,border:`1px solid ${B.goldD}`,padding:"3px 8px",borderRadius:2}}>{r.category}</div>
-                        </div>
-                        <div style={{padding:"14px 16px"}}>
-                          <div style={{fontFamily:"'Cormorant Garamond',serif",fontSize:"1.08rem",color:B.white,marginBottom:6,lineHeight:1.25}}>{r.title}</div>
-                          <div style={{fontSize:"0.72rem",color:B.mid,marginBottom:7}}>{r.prep_time||r.prepTime} prep · Serves {r.servings}</div>
-                          <div style={{display:"flex",gap:6,flexWrap:"wrap"}}>
-                            {r.tags?.slice(0,2).map(t=><span key={t} style={{fontSize:"0.62rem",color:B.silver,letterSpacing:"0.07em"}}>#{t}</span>)}
-                          </div>
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-                )}
-              </main>
+              )}
             </>
-          ) : (
-            <div style={{flex:1,overflowY:"auto"}}>
-              <MealPlannerTab recipes={recipes.map(normalize)}/>
+          )}
+
+          {tab==="Plan" && <PlanTab/>}
+
+          {tab==="Profile" && (
+            <div style={{display:"flex",flexDirection:"column",gap:10}}>
+              <h1 style={{fontFamily:SERIF,fontWeight:500,fontSize:"2rem"}}>{user?.name}</h1>
+              <div style={{color:B.soft,marginBottom:8}}>
+                {isPro ? "Pro" : "Free"} · {recipes.length}{!isPro?` of ${FREE_RECIPE_LIMIT}`:""} recipe{recipes.length!==1 || !isPro?"s":""}
+              </div>
+              <button style={row} onClick={()=>setShareTarget({collection:true})} disabled={recipes.length===0}>Share my collection</button>
+              <button style={row} onClick={openEbook} disabled={recipes.length===0}>Make my ebook</button>
+              {isPro
+                ? <button style={row} onClick={handleManageBilling}>Manage billing</button>
+                : <button style={{...row,background:B.accent,color:"#FFFFFF"}} onClick={()=>setShowUpgrade(true)}>Upgrade to Pro</button>}
+              <button style={{...row,background:"none",color:B.soft}} onClick={handleSignOut}>Sign out</button>
             </div>
           )}
+        </main>
+
+        <div role="navigation" className="app-tabs" style={{position:"fixed",left:0,right:0,bottom:0,zIndex:40,display:"flex",justifyContent:"space-around",alignItems:"center",padding:"8px 8px calc(env(safe-area-inset-bottom,0px) + 10px)",background:B.card,borderTop:`1px solid ${B.line}`}}>
+          {navBtn("Recipes")}
+          {navBtn("Plan")}
+          <button aria-label="Add recipe" onClick={addRecipe} disabled={uploading} style={{width:60,height:60,borderRadius:30,border:0,background:B.accent,color:"#FFFFFF",fontSize:30,cursor:"pointer"}}>{uploading?"…":"+"}</button>
+          {navBtn("Profile")}
         </div>
+        <input type="file" accept="image/*" multiple ref={fileRef} style={{display:"none"}} onChange={handleUpload}/>
+        {uploading && (
+          <div role="status" style={{position:"fixed",left:20,right:20,bottom:104,maxWidth:420,margin:"0 auto",zIndex:45,background:B.ink,color:B.bg,borderRadius:18,padding:"14px 18px",textAlign:"center"}}>Scanning your recipe…</div>
+        )}
       </div>
 
       {selected && <RecipeModal
+        key={selected.id}
         recipe={selected}
         onClose={()=>{setSelected(null); setServingMultiplier(1); setJustScanned(false);}}
-        onShare={r=>{ setShareTarget({recipe:r}); setSelected(null); setJustScanned(false); }}
-        onEdit={r=>{ setEditingRecipe(r); setSelected(null); setJustScanned(false); }}
-        onDelete={r=>setDeletingRecipe(r)}
+        onShare={r=>setShareTarget({recipe:r})}
+        onEdit={r=>{ setEditingRecipe(r); setJustScanned(false); }}
         onPhotoUpload={handlePhotoUpload}
         servingMultiplier={servingMultiplier}
         setServingMultiplier={setServingMultiplier}
@@ -1427,11 +1096,11 @@ export default function App() {
         justScanned={justScanned}
         onDismissScanNotice={()=>setJustScanned(false)}
       />}
-      {editingRecipe && <EditRecipeModal recipe={editingRecipe} onClose={()=>setEditingRecipe(null)} onSave={handleUpdateRecipe}/>}
+      {editingRecipe && <EditRecipeModal recipe={editingRecipe} onClose={()=>setEditingRecipe(null)} onSave={handleUpdateRecipe} onDelete={r=>{ setEditingRecipe(null); setDeletingRecipe(r); }}/>}
       {deletingRecipe && <DeleteRecipeModal recipe={deletingRecipe} onClose={()=>setDeletingRecipe(null)} onConfirm={handleDeleteRecipe}/>}
       {shareTarget && <ShareModal recipe={shareTarget.recipe||null} user={user} allRecipes={recipes.map(normalize)} onClose={()=>setShareTarget(null)}/>}
       {toast && (
-        <div style={{position:"fixed",bottom:24,right:24,background:toast.type==="err"?"#7A1515":B.gold,color:toast.type==="err"?B.white:B.black,padding:"12px 22px",borderRadius:3,fontSize:"0.8rem",fontWeight:600,letterSpacing:"0.08em",boxShadow:"0 8px 32px rgba(0,0,0,0.5)",zIndex:999,animation:"fadeUp 0.3s ease"}}>
+        <div role="status" style={{position:"fixed",bottom:104,left:20,right:20,maxWidth:420,margin:"0 auto",background:toast.type==="err"?"#8C2F1C":B.ink,color:"#FFFFFF",padding:"14px 18px",borderRadius:18,fontSize:"0.9rem",fontWeight:700,textAlign:"center",zIndex:999,animation:"fadeUp 0.3s ease"}}>
           {toast.msg}
         </div>
       )}
@@ -1442,30 +1111,31 @@ export default function App() {
 
 // ─── STYLES ───────────────────────────────────────────────────────────────────
 const LS = {
-  lbl:{ display:"block",fontSize:"0.65rem",letterSpacing:"0.22em",textTransform:"uppercase",color:"#999999",marginBottom:10 },
-  inp:{ width:"100%",padding:"14px 18px",background:"#1C1C1C",border:"1px solid #2A2A2A",borderRadius:3,fontSize:"0.95rem",color:"#FFFFFF",outline:"none",marginBottom:20,fontFamily:"'Jost',sans-serif",transition:"border-color 0.2s" },
-  btn:{ width:"100%",padding:"15px",background:"#C9A84C",color:"#0A0A0A",border:"none",borderRadius:3,fontSize:"0.82rem",fontWeight:600,letterSpacing:"0.14em",textTransform:"uppercase",cursor:"pointer",fontFamily:"'Jost',sans-serif",transition:"opacity 0.2s" },
+  lbl:{ display:"block",fontSize:"0.65rem",letterSpacing:"0.22em",textTransform:"uppercase",color:"#6F6359",marginBottom:10 },
+  inp:{ width:"100%",padding:"14px 18px",background:"#EDE2D1",border:"1px solid #EDE2D1",borderRadius:14,fontSize:"1rem",color:"#3B332C",outline:"none",marginBottom:20,fontFamily:"'Nunito Sans',sans-serif",transition:"border-color 0.2s" },
+  btn:{ width:"100%",padding:"15px",background:"#A4502F",color:"#FFFFFF",border:"none",borderRadius:14,fontSize:"0.82rem",fontWeight:600,letterSpacing:"0.14em",textTransform:"uppercase",cursor:"pointer",fontFamily:"'Nunito Sans',sans-serif",transition:"opacity 0.2s" },
 };
 
 const S = {
-  overlay:{ position:"fixed",inset:0,background:"rgba(0,0,0,0.88)",zIndex:100,display:"flex",alignItems:"center",justifyContent:"center",padding:24,backdropFilter:"blur(8px)" },
-  shareBox:{ background:"#111111",border:"1px solid #2A2A2A",borderRadius:6,maxWidth:480,width:"100%",overflow:"hidden",animation:"fadeUp 0.25s ease" },
-  recipeModal:{ background:"#111111",border:"1px solid #2A2A2A",borderRadius:6,maxWidth:680,width:"100%",maxHeight:"88vh",overflow:"hidden",display:"flex",flexDirection:"column",animation:"fadeUp 0.25s ease" },
-  modalTopBar:{ display:"flex",justifyContent:"space-between",alignItems:"center",padding:"20px 24px",borderBottom:"1px solid #2A2A2A" },
-  modalHeading:{ fontFamily:"'Cormorant Garamond',serif",fontSize:"1.3rem",color:"#FFFFFF" },
-  xBtn:{ background:"none",border:"none",color:"#999999",cursor:"pointer",fontSize:"1rem",padding:4 },
-  goldBtn:{ flex:1,padding:"12px 0",background:"#C9A84C",color:"#0A0A0A",border:"none",borderRadius:2,fontWeight:600,fontSize:"0.78rem",letterSpacing:"0.1em",textTransform:"uppercase",cursor:"pointer",fontFamily:"'Jost',sans-serif" },
-  goldBtnSm:{ padding:"8px 18px",background:"#C9A84C",color:"#0A0A0A",border:"none",borderRadius:2,fontSize:"0.72rem",fontWeight:600,letterSpacing:"0.1em",textTransform:"uppercase",cursor:"pointer",fontFamily:"'Jost',sans-serif" },
-  outlineBtn:{ flex:1,padding:"12px 0",background:"none",color:"#999999",border:"1px solid #2A2A2A",borderRadius:2,fontSize:"0.78rem",letterSpacing:"0.08em",cursor:"pointer",fontFamily:"'Jost',sans-serif",transition:"all 0.2s" },
-  secLabel:{ fontSize:"0.6rem",letterSpacing:"0.3em",textTransform:"uppercase",color:"#C9A84C",marginBottom:14,paddingBottom:10,borderBottom:"1px solid #2A2A2A" },
+  overlay:{ position:"fixed",inset:0,background:"rgba(59,51,44,0.55)",zIndex:100,display:"flex",alignItems:"center",justifyContent:"center",padding:24,backdropFilter:"blur(8px)" },
+  shareBox:{ background:"#FFFDF9",border:"1px solid #EDE2D1",borderRadius:18,maxWidth:480,width:"100%",overflow:"hidden",animation:"fadeUp 0.25s ease" },
+  recipeModal:{ background:"#FFFDF9",border:"1px solid #EDE2D1",borderRadius:18,maxWidth:680,width:"100%",maxHeight:"88vh",overflow:"hidden",display:"flex",flexDirection:"column",animation:"fadeUp 0.25s ease" },
+  modalTopBar:{ display:"flex",justifyContent:"space-between",alignItems:"center",padding:"20px 24px",borderBottom:"1px solid #EDE2D1" },
+  modalHeading:{ fontFamily:"'Fraunces',Georgia,serif",fontSize:"1.3rem",color:"#3B332C" },
+  xBtn:{ background:"none",border:"none",color:"#6F6359",cursor:"pointer",fontSize:"1rem",padding:4 },
+  goldBtn:{ flex:1,padding:"12px 0",background:"#A4502F",color:"#FFFFFF",border:"none",borderRadius:18,fontWeight:600,fontSize:"0.78rem",letterSpacing:"0.1em",textTransform:"uppercase",cursor:"pointer",fontFamily:"'Nunito Sans',sans-serif" },
+  goldBtnSm:{ padding:"8px 18px",background:"#A4502F",color:"#FFFFFF",border:"none",borderRadius:18,fontSize:"0.72rem",fontWeight:600,letterSpacing:"0.1em",textTransform:"uppercase",cursor:"pointer",fontFamily:"'Nunito Sans',sans-serif" },
+  outlineBtn:{ flex:1,padding:"12px 0",background:"none",color:"#6F6359",border:"1px solid #EDE2D1",borderRadius:18,fontSize:"0.78rem",letterSpacing:"0.08em",cursor:"pointer",fontFamily:"'Nunito Sans',sans-serif",transition:"all 0.2s" },
+  secLabel:{ fontSize:"0.6rem",letterSpacing:"0.3em",textTransform:"uppercase",color:"#A4502F",marginBottom:14,paddingBottom:10,borderBottom:"1px solid #EDE2D1" },
 };
 
 const CSS = `
-  @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300&family=Jost:wght@300;400;500;600&display=swap');
+  @import url('https://fonts.googleapis.com/css2?family=Fraunces:wght@400;500&family=Nunito+Sans:wght@300;400;500;700&display=swap');
   * { box-sizing:border-box; margin:0; padding:0; }
-  body { font-family:'Jost',sans-serif; background:#0A0A0A; }
-  input, button { font-family:'Jost',sans-serif; }
+  body { font-family:'Nunito Sans',sans-serif; background:#FBF6EE; }
+  input, button, select, textarea { font-family:'Nunito Sans',sans-serif; }
+  button:disabled { opacity:0.5; }
+  .app-tabs button:disabled { opacity:1; }
   @keyframes spin { to { transform:rotate(360deg); } }
   @keyframes fadeUp { from { opacity:0; transform:translateY(12px); } to { opacity:1; transform:translateY(0); } }
-  @keyframes slideIn { from { transform:translateX(-100%); } to { transform:translateX(0); } }
 `;

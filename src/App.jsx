@@ -1,6 +1,7 @@
 import { useState, useRef, useEffect } from "react";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { scaleIngredient } from "./scale.js";
+import { PlanTab, MacrosTab, RecipeMacros } from "./planner.jsx";
 
 // ─── SUPABASE ─────────────────────────────────────────────────────────────────
 const SUPABASE_URL = "https://bjbsprypxrmekottuqdg.supabase.co";
@@ -504,7 +505,7 @@ function ShareModal({ recipe, user, allRecipes, onClose }) {
 }
 
 // ─── RECIPE PAGE ──────────────────────────────────────────────────────────────
-function RecipeModal({ recipe, onClose, onShare, onEdit, onPhotoUpload, servingMultiplier, setServingMultiplier, scaleIngredient, uploadingPhoto, justScanned, onDismissScanNotice }) {
+function RecipeModal({ recipe, onClose, onShare, onEdit, onPhotoUpload, servingMultiplier, setServingMultiplier, scaleIngredient, uploadingPhoto, justScanned, onDismissScanNotice, onEstimate }) {
   const photoInputRef = useRef(null);
   const [view, setView] = useState("Ingredients");
   const servings = recipe.servings ? Math.round(recipe.servings * servingMultiplier * 10) / 10 : null;
@@ -537,6 +538,7 @@ function RecipeModal({ recipe, onClose, onShare, onEdit, onPhotoUpload, servingM
             <button onClick={onDismissScanNotice} aria-label="Dismiss" style={{background:"none",border:0,color:B.soft,fontSize:"1.3rem",cursor:"pointer"}}>×</button>
           </div>
         )}
+        <RecipeMacros recipe={recipe} onEstimate={onEstimate}/>
         <div style={{display:"flex",gap:8}}>
           {[0.5,1,2,3].map(m=>(
             <button key={m} onClick={()=>setServingMultiplier(m)} style={pill(servingMultiplier===m)}>{m===0.5?"½x":`${m}x`}</button>
@@ -732,7 +734,7 @@ function UpgradeModal({ onClose, onUpgrade, recipeCount }) {
               "Unlimited recipes + AI scanning",
               "Personalized ebook generation",
               "SMS sharing & export",
-              "Meal planner + grocery list (coming soon)",
+              "Meal planner, grocery list and macros",
               "Cancel anytime",
             ].map(f=>(
               <div key={f} style={{display:"flex",alignItems:"center",gap:11,fontSize:"0.86rem",color:B.fog,fontWeight:300}}>
@@ -747,32 +749,6 @@ function UpgradeModal({ onClose, onUpgrade, recipeCount }) {
             Maybe later
           </button>
         </div>
-      </div>
-    </div>
-  );
-}
-
-// ─── MACROS TAB ───────────────────────────────────────────────────────────────
-function MacrosTab() {
-  return (
-    <div>
-      <h1 style={{fontFamily:SERIF,fontWeight:500,fontSize:"2rem",marginBottom:14}}>Macros</h1>
-      <div style={{background:B.card,borderRadius:22,padding:22,lineHeight:1.7}}>
-        <div style={{fontWeight:700,marginBottom:6}}>Coming soon.</div>
-        <div style={{color:B.soft}}>See protein, carbs and fat for your recipes.</div>
-      </div>
-    </div>
-  );
-}
-
-// ─── PLAN TAB ─────────────────────────────────────────────────────────────────
-function PlanTab() {
-  return (
-    <div>
-      <h1 style={{fontFamily:SERIF,fontWeight:500,fontSize:"2rem",marginBottom:14}}>Meal plan</h1>
-      <div style={{background:B.card,borderRadius:22,padding:22,lineHeight:1.7}}>
-        <div style={{fontWeight:700,marginBottom:6}}>Coming soon.</div>
-        <div style={{color:B.soft}}>Pick recipes for the week and get one grocery list, with quantities combined and sorted by aisle.</div>
       </div>
     </div>
   );
@@ -953,6 +929,10 @@ export default function App() {
       servings: updates.servings, prep_time: updates.prepTime, cook_time: updates.cookTime,
       image: updates.image, ingredients: updates.ingredients, instructions: updates.instructions, notes: updates.notes,
     };
+    const before = recipes.find(r => r.id === recipeId);
+    if (before && (before.servings !== updates.servings || JSON.stringify(before.ingredients) !== JSON.stringify(updates.ingredients))) {
+      Object.assign(dbUpdates, { calories: null, protein: null, carbs: null, fat: null });
+    }
     const { data, error } = await supabase.from("recipes").update(dbUpdates).eq("id", recipeId).select();
     if (!error && data) {
       setRecipes(prev => prev.map(r => r.id === recipeId ? { ...data[0], prepTime: data[0].prep_time, cookTime: data[0].cook_time } : r));
@@ -981,6 +961,16 @@ export default function App() {
       console.error(err);
       showToast("Couldn't upload photo. Try again.", "err");
     } finally { setUploadingPhoto(false); }
+  };
+
+  const estimateMacros = async (recipeId) => {
+    try {
+      const res = await fetch("/api/macros", { method: "POST", headers: await authHeaders(), body: JSON.stringify({ recipeId }) });
+      const data = await res.json();
+      if (!res.ok) return showToast(data.error || "Couldn't estimate macros.", "err");
+      setRecipes(prev => prev.map(r => r.id === recipeId ? { ...r, ...data } : r));
+      setSelected(prev => prev && prev.id === recipeId ? { ...prev, ...data } : prev);
+    } catch { showToast("Couldn't estimate macros.", "err"); }
   };
 
   const normalize = (r) => ({
@@ -1065,9 +1055,9 @@ export default function App() {
             </>
           )}
 
-          {tab==="Plan" && <PlanTab/>}
+          {tab==="Plan" && <PlanTab supabase={supabase} recipes={recipes.map(normalize)} onOpen={setSelected} showToast={showToast}/>}
 
-          {tab==="Macros" && <MacrosTab/>}
+          {tab==="Macros" && <MacrosTab supabase={supabase} recipes={recipes.map(normalize)} onEstimate={estimateMacros} showToast={showToast}/>}
 
           {tab==="Profile" && (
             <div style={{display:"flex",flexDirection:"column",gap:10}}>
@@ -1111,6 +1101,7 @@ export default function App() {
         uploadingPhoto={uploadingPhoto}
         justScanned={justScanned}
         onDismissScanNotice={()=>setJustScanned(false)}
+        onEstimate={estimateMacros}
       />}
       {editingRecipe && <EditRecipeModal recipe={editingRecipe} onClose={()=>setEditingRecipe(null)} onSave={handleUpdateRecipe} onDelete={r=>{ setEditingRecipe(null); setDeletingRecipe(r); }}/>}
       {deletingRecipe && <DeleteRecipeModal recipe={deletingRecipe} onClose={()=>setDeletingRecipe(null)} onConfirm={handleDeleteRecipe}/>}

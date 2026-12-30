@@ -13,8 +13,14 @@ const UNITS = {
   g: "g", gram: "g", grams: "g", kg: "kg", ml: "ml", l: "l",
   clove: "clove", cloves: "clove", can: "can", cans: "can", jar: "jar", jars: "jar",
   pinch: "pinch", package: "package", packages: "package", pkg: "package", stick: "stick", sticks: "stick",
+  stalk: "stalk", stalks: "stalk", slice: "slice", slices: "slice", head: "head", heads: "head",
+  bunch: "bunch", bunches: "bunch", sprig: "sprig", sprigs: "sprig",
 };
-const PLURAL = { cup: "cups", clove: "cloves", can: "cans", jar: "jars", package: "packages", stick: "sticks" };
+const PLURAL = { cup: "cups", clove: "cloves", can: "cans", jar: "jars", package: "packages", stick: "sticks", stalk: "stalks", slice: "slices", head: "heads", bunch: "bunches", sprig: "sprigs" };
+
+// Only words we know are countable get a plural added, so "celery" or "rice" stay as written.
+const COUNTABLE = /\b(egg|yolk|onion|shallot|carrot|apple|banana|lemon|lime|orange|peach|pear|potato|tomato|pepper|avocado|cucumber|mushroom|jalapeño|tortilla|bun|roll|breast|thigh)$/i;
+const plural = (name) => name.replace(COUNTABLE, (w) => (/(potato|tomato|peach)$/i.test(w) ? `${w}es` : `${w}s`));
 
 const AISLES = [
   ["Spices & Staples", /\b(salt|pepper(corns?)?$|black pepper|cinnamon|cumin|paprika|oregano|chili powder|nutmeg|vanilla|extract|baking (soda|powder)|yeast|seasoning|oil|vinegar|spray)\b/],
@@ -51,7 +57,7 @@ const formatQuantity = (n) => {
   return (whole ? String(whole) : "") + symbol;
 };
 
-const singular = (s) => s.replace(/(tomato|potato)es\b/, "$1").replace(/ies$/, "y").replace(/([^s])s$/, "$1");
+const singular = (s) => s.replace(/(tomato|potato|peach)es\b/, "$1").replace(/ies$/, "y").replace(/([^s])s$/, "$1");
 
 const readItem = (line) => {
   const q = readQuantity(line);
@@ -85,7 +91,7 @@ export function buildGroceryList(entries, recipesById) {
     if (it.qty === null) text = it.times > 1 ? `${it.name} (×${it.times})` : it.name;
     else {
       const unit = it.qty > 1 ? PLURAL[it.unit] || it.unit : it.unit;
-      const name = !it.unit && it.qty > 1 && !/s$/.test(it.name) ? `${it.name}s` : it.name;
+      const name = !it.unit && it.qty > 1 ? plural(it.name) : it.name;
       text = [formatQuantity(it.qty), unit, name].filter(Boolean).join(" ");
     }
     (groups[aisleFor(it.key)] ||= []).push({ id: it.id, text });

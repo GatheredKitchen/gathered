@@ -163,10 +163,10 @@ const parseFromImages = async (files) => {
 function SprigMark({ size=32 }) {
   return (
     <img
-      src="/sprig.png"
+      src="/leaves.png"
       alt="Gathered"
-      width={size}
-      height={Math.round(size * 2.07)}
+      width={Math.round(size * 1.4)}
+      height={Math.round(size * 1.02)}
       style={{ display:"inline-block", objectFit:"contain", flexShrink:0 }}
     />
   );
@@ -311,12 +311,12 @@ function ShareModal({ recipe, user, allRecipes, onClose }) {
     await new Promise((resolve) => {
       sprigImg.onload = resolve;
       sprigImg.onerror = resolve;
-      sprigImg.src = "/sprig.png";
+      sprigImg.src = "/leaves.png";
     });
     if (sprigImg.complete && sprigImg.naturalHeight > 0) {
-      const sprigH = 280;
+      const sprigH = 210;
       const sprigW = (sprigImg.width / sprigImg.height) * sprigH;
-      ctx.drawImage(sprigImg, W/2 - sprigW/2, 130, sprigW, sprigH);
+      ctx.drawImage(sprigImg, W/2 - sprigW/2, 175, sprigW, sprigH);
     }
     ctx.fillStyle = "#A4502F";
     ctx.font = "300 28px serif";

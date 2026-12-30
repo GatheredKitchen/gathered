@@ -136,6 +136,20 @@ function GroceryList({ entries, byId, weekKey, showToast }) {
   );
 }
 
+// What free accounts see in place of a Pro screen.
+export function ProOnly({ title, text, onUpgrade }) {
+  return (
+    <div>
+      <h1 style={{...h1,marginBottom:14}}>{title}</h1>
+      <div style={{...card,lineHeight:1.7}}>
+        <div style={{fontWeight:700,marginBottom:6}}>Part of Gathered Pro.</div>
+        <div style={{color:C.soft,marginBottom:14}}>{text}</div>
+        <button style={{...pill(true),width:"100%",minHeight:48}} onClick={onUpgrade}>Upgrade to Pro</button>
+      </div>
+    </div>
+  );
+}
+
 export function PlanTab({ supabase, recipes, onOpen, showToast }) {
   const week = useWeek(supabase, showToast);
   const [view, setView] = useState("Meals");

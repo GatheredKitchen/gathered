@@ -13,7 +13,15 @@ export default async function handler(req, res) {
   if (req.method !== "POST") return res.status(405).json({ error: "Method not allowed" });
 
   try {
-    if (!(await getUser(req))) return res.status(401).json({ error: "Please sign in." });
+    const user = await getUser(req);
+    if (!user) return res.status(401).json({ error: "Please sign in." });
+    const sub = await fetch(`${SUPABASE_URL}/rest/v1/subscriptions?user_id=eq.${user.id}&select=tier,status`, {
+      headers: { apikey: SUPABASE_KEY, Authorization: req.headers.authorization },
+    });
+    const [plan] = sub.ok ? await sub.json() : [];
+    if (plan?.tier !== "pro" || !["active", "trialing"].includes(plan.status)) {
+      return res.status(403).json({ error: "Macros are part of Gathered Pro." });
+    }
     const key = process.env.ANTHROPIC_KEY;
     if (!key) return res.status(500).json({ error: "API key not configured on server" });
 

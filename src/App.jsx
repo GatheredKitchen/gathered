@@ -1,7 +1,7 @@
 import { useState, useRef, useEffect } from "react";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { scaleIngredient } from "./scale.js";
-import { PlanTab, MacrosTab, RecipeMacros } from "./planner.jsx";
+import { PlanTab, MacrosTab, RecipeMacros, ProOnly } from "./planner.jsx";
 
 // ─── SUPABASE ─────────────────────────────────────────────────────────────────
 const SUPABASE_URL = "https://bjbsprypxrmekottuqdg.supabase.co";
@@ -505,7 +505,7 @@ function ShareModal({ recipe, user, allRecipes, onClose }) {
 }
 
 // ─── RECIPE PAGE ──────────────────────────────────────────────────────────────
-function RecipeModal({ recipe, onClose, onShare, onEdit, onPhotoUpload, servingMultiplier, setServingMultiplier, scaleIngredient, uploadingPhoto, justScanned, onDismissScanNotice, onEstimate }) {
+function RecipeModal({ recipe, onClose, onShare, onEdit, onPhotoUpload, servingMultiplier, setServingMultiplier, scaleIngredient, uploadingPhoto, justScanned, onDismissScanNotice, onEstimate, isPro }) {
   const photoInputRef = useRef(null);
   const [view, setView] = useState("Ingredients");
   const servings = recipe.servings ? Math.round(recipe.servings * servingMultiplier * 10) / 10 : null;
@@ -538,7 +538,7 @@ function RecipeModal({ recipe, onClose, onShare, onEdit, onPhotoUpload, servingM
             <button onClick={onDismissScanNotice} aria-label="Dismiss" style={{background:"none",border:0,color:B.soft,fontSize:"1.3rem",cursor:"pointer"}}>×</button>
           </div>
         )}
-        <RecipeMacros recipe={recipe} onEstimate={onEstimate}/>
+        {isPro && <RecipeMacros recipe={recipe} onEstimate={onEstimate}/>}
         <div style={{display:"flex",gap:8}}>
           {[0.5,1,2,3].map(m=>(
             <button key={m} onClick={()=>setServingMultiplier(m)} style={pill(servingMultiplier===m)}>{m===0.5?"½x":`${m}x`}</button>
@@ -1055,9 +1055,12 @@ export default function App() {
             </>
           )}
 
-          {tab==="Plan" && <PlanTab supabase={supabase} recipes={recipes.map(normalize)} onOpen={setSelected} showToast={showToast}/>}
+          {tab==="Plan" && !isPro && <ProOnly title="Meal plan" text="Plan your week and get one grocery list built from your recipes." onUpgrade={()=>setShowUpgrade(true)}/>}
+          {tab==="Macros" && !isPro && <ProOnly title="Macros" text="Estimated calories, protein, carbs and fat for your recipes and planned meals." onUpgrade={()=>setShowUpgrade(true)}/>}
 
-          {tab==="Macros" && <MacrosTab supabase={supabase} recipes={recipes.map(normalize)} onEstimate={estimateMacros} showToast={showToast}/>}
+          {tab==="Plan" && isPro && <PlanTab supabase={supabase} recipes={recipes.map(normalize)} onOpen={setSelected} showToast={showToast}/>}
+
+          {tab==="Macros" && isPro && <MacrosTab supabase={supabase} recipes={recipes.map(normalize)} onEstimate={estimateMacros} showToast={showToast}/>}
 
           {tab==="Profile" && (
             <div style={{display:"flex",flexDirection:"column",gap:10}}>
@@ -1102,6 +1105,7 @@ export default function App() {
         justScanned={justScanned}
         onDismissScanNotice={()=>setJustScanned(false)}
         onEstimate={estimateMacros}
+        isPro={isPro}
       />}
       {editingRecipe && <EditRecipeModal recipe={editingRecipe} onClose={()=>setEditingRecipe(null)} onSave={handleUpdateRecipe} onDelete={r=>{ setEditingRecipe(null); setDeletingRecipe(r); }}/>}
       {deletingRecipe && <DeleteRecipeModal recipe={deletingRecipe} onClose={()=>setDeletingRecipe(null)} onConfirm={handleDeleteRecipe}/>}

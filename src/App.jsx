@@ -758,7 +758,7 @@ function MacrosTab() {
     <div>
       <h1 style={{fontFamily:SERIF,fontWeight:500,fontSize:"2rem",marginBottom:14}}>Macros</h1>
       <div style={{background:B.card,borderRadius:22,padding:22,lineHeight:1.7}}>
-        <div style={{fontWeight:700,marginBottom:6}}>Coming soon.</div>
+        <div style={{fontWeight:700,marginBottom:6}}>Coming January 1.</div>
         <div style={{color:B.soft}}>See protein, carbs and fat for your recipes.</div>
       </div>
     </div>
@@ -771,7 +771,7 @@ function PlanTab() {
     <div>
       <h1 style={{fontFamily:SERIF,fontWeight:500,fontSize:"2rem",marginBottom:14}}>Meal plan</h1>
       <div style={{background:B.card,borderRadius:22,padding:22,lineHeight:1.7}}>
-        <div style={{fontWeight:700,marginBottom:6}}>Coming soon.</div>
+        <div style={{fontWeight:700,marginBottom:6}}>Coming January 1.</div>
         <div style={{color:B.soft}}>Pick recipes for the week and get one grocery list, with quantities combined and sorted by aisle.</div>
       </div>
     </div>

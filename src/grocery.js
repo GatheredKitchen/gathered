@@ -22,9 +22,14 @@ const PLURAL = { cup: "cups", clove: "cloves", can: "cans", jar: "jars", package
 const COUNTABLE = /\b(egg|yolk|onion|shallot|carrot|apple|banana|lemon|lime|orange|peach|pear|potato|tomato|pepper|avocado|cucumber|mushroom|jalapeño|tortilla|bun|roll|breast|thigh)$/i;
 const plural = (name) => name.replace(COUNTABLE, (w) => (/(potato|tomato|peach)$/i.test(w) ? `${w}es` : `${w}s`));
 
+// Prep notes at the END of a line ("garlic minced") don't change what you buy.
+// Leading words stay, so "diced tomatoes" is still its own item.
+const PREP = /(\s+(finely|roughly|coarsely|thinly|freshly))?\s+(minced|chopped|diced|sliced|grated|shredded|softened|melted|divided|peeled)$/i;
+const SIZE = /^(small|medium|large)\s+/i;
+
 const AISLES = [
   ["Spices & Staples", /\b(salt|pepper(corns?)?$|black pepper|cinnamon|cumin|paprika|oregano|chili powder|nutmeg|vanilla|extract|baking (soda|powder)|yeast|seasoning|oil|vinegar|spray)\b/],
-  ["Pantry & Dry Goods", /\b(flour|sugar|rice|pasta|noodles?|oats?|broth|stock|sauce|beans?|lentils?|honey|syrup|chocolate|chips|cocoa|walnuts?|pecans?|almonds?|peanut butter|bread ?crumbs?|cans?|canned|tomato paste|crackers?|cereal)\b/],
+  ["Pantry & Dry Goods", /\b(flour|sugar|rice|pasta|noodles?|oats?|broth|stock|sauce|beans?|lentils?|honey|syrup|chocolate|chips|cocoa|walnuts?|pecans?|almonds?|peanut butter|bread ?crumbs?|cans?|canned|tomato paste|crackers?|cereal|soups?|bouillon|gravy)\b/],
   ["Meat & Seafood", /\b(beef|chicken|pork|turkey|sausage|bacon|ham|steak|roast|fish|salmon|shrimp|tuna|venison)\b/],
   ["Dairy & Eggs", /\b(milk|butter|cream|cheese|yogurt|eggs?|mozzarella|parmesan|cheddar)\b/],
   ["Produce", /\b(apples?|bananas?|berr(y|ies)|lemons?|limes?|oranges?|onions?|garlic|carrots?|potato(es)?|tomato(es)?|peppers?|lettuce|spinach|kale|broccoli|celery|cucumbers?|zucchini|squash|mushrooms?|herbs?|parsley|cilantro|basil|ginger|avocados?|corn)\b/],
@@ -65,8 +70,10 @@ const readItem = (line) => {
   const words = q.rest.split(/\s+/);
   const unit = UNITS[words[0]?.toLowerCase().replace(/\.$/, "")] || "";
   if (unit) words.shift();
-  const name = words.join(" ").replace(/\([^)]*\)/g, "").split(",")[0].replace(/^of /, "").trim();
-  return { name, key: singular(name.toLowerCase()), qty: q.total, unit };
+  const name = words.join(" ").replace(/\([^)]*\)/g, "").split(",")[0].replace(/^of /, "").trim().replace(PREP, "").replace(PREP, "");
+  // Size only matters for the total on counted items, so "1 small onion" adds to "onions".
+  const base = unit ? name : name.replace(SIZE, "");
+  return { name, base, key: singular(base.toLowerCase()), qty: q.total, unit };
 };
 
 export function buildGroceryList(entries, recipesById) {
@@ -82,7 +89,13 @@ export function buildGroceryList(entries, recipesById) {
       const id = `${item.key}|${item.unit}|${item.qty === null ? "text" : "qty"}`;
       const have = items.get(id);
       if (!have) items.set(id, { ...item, id, times: 1 });
-      else { have.times += 1; if (item.qty !== null) have.qty += item.qty; }
+      else {
+        have.times += 1;
+        if (item.qty !== null) {
+          have.qty += item.qty;
+          if (have.name !== item.name) have.name = have.base;
+        }
+      }
     }
   }
   const groups = {};
@@ -94,7 +107,8 @@ export function buildGroceryList(entries, recipesById) {
       const name = !it.unit && it.qty > 1 ? plural(it.name) : it.name;
       text = [formatQuantity(it.qty), unit, name].filter(Boolean).join(" ");
     }
-    (groups[aisleFor(it.key)] ||= []).push({ id: it.id, text });
+    const aisle = it.unit === "can" || it.unit === "jar" ? "Pantry & Dry Goods" : aisleFor(it.key);
+    (groups[aisle] ||= []).push({ id: it.id, text });
   }
   const order = ["Produce", "Meat & Seafood", "Dairy & Eggs", "Bakery", "Pantry & Dry Goods", "Spices & Staples", "Other"];
   return order.filter((a) => groups[a]).map((aisle) => ({ aisle, items: groups[aisle].sort((a, b) => a.id.localeCompare(b.id)) }));

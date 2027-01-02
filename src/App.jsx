@@ -518,7 +518,7 @@ function RecipeModal({ recipe, onClose, onShare, onEdit, onPhotoUpload, servingM
   const card = {background:B.card,borderRadius:22,padding:"4px 18px",listStyle:"none"};
 
   return (
-    <div style={{position:"fixed",inset:0,zIndex:60,background:B.bg,color:B.ink,overflowY:"auto"}}>
+    <div style={{position:"fixed",inset:0,zIndex:60,background:B.bg,color:B.ink,overflowY:"auto",overflowX:"hidden",overscrollBehavior:"contain",touchAction:"pan-y pinch-zoom"}}>
       <div style={{maxWidth:640,margin:"0 auto",padding:"calc(env(safe-area-inset-top,0px) + 12px) 20px 48px",display:"flex",flexDirection:"column",gap:14}}>
         <div style={{display:"flex",justifyContent:"space-between",gap:8}}>
           <button onClick={onClose} style={{minHeight:44,border:0,background:"none",fontSize:"0.95rem",fontWeight:700,color:B.accent,cursor:"pointer"}}>Back</button>

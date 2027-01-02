@@ -39,6 +39,9 @@
     body.signed-in > nav { display: none; }
     body.signed-in #app-section { padding-top: 0; }
     html { scroll-behavior: smooth; }
+    /* Keep screens from drifting sideways under a finger. Rows that scroll on purpose still do. */
+    html, body { overflow-x: hidden; overscroll-behavior-x: none; }
+    body.signed-in { touch-action: pan-y pinch-zoom; }
     body {
       background: var(--black);
       color: var(--white);

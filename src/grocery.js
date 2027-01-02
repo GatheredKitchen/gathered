@@ -27,6 +27,21 @@ const plural = (name) => name.replace(COUNTABLE, (w) => (/(potato|tomato|peach)$
 const PREP = /(\s+(finely|roughly|coarsely|thinly|freshly))?\s+(minced|chopped|diced|sliced|grated|shredded|softened|melted|divided|peeled)$/i;
 const SIZE = /^(small|medium|large)\s+/i;
 
+// Every way a recipe writes salt or pepper ends up on one line for each.
+const SEASONING = /^(?:(?:kosher|sea|table|fine)\s+)?(salt(?:\s*(?:and|&)\s*(?:freshly\s+)?(?:ground\s+)?(?:black\s+)?pepper)?|(?:freshly\s+)?(?:(?:ground|cracked)\s+)?(?:black\s+)?pepper)(?:[\s,(]+(?:adjust|or|to|taste|as|needed|freshly|ground)\b\)?)*$/i;
+const SPOONS = { tsp: 1, tbsp: 3 };
+
+const readSeasoning = (item) => {
+  const m = item.name.match(SEASONING);
+  // A counted "2 peppers" is the vegetable, so only spoon amounts or no amount count here.
+  if (!m || (item.qty !== null && !["tsp", "tbsp", "pinch", ""].includes(item.unit))) return null;
+  if (item.qty !== null && !item.unit && !/salt|black|ground|cracked/i.test(m[1])) return null;
+  const names = [/salt/i.test(m[1]) && "salt", /pepper/i.test(m[1]) && "pepper"].filter(Boolean);
+  // One amount written for both can't be split, so it is left off.
+  const tsp = names.length === 1 && SPOONS[item.unit] ? item.qty * SPOONS[item.unit] : 0;
+  return { names, tsp };
+};
+
 const AISLES = [
   ["Spices & Staples", /\b(salt|pepper(corns?)?$|black pepper|cinnamon|cumin|paprika|oregano|chili powder|nutmeg|vanilla|extract|baking (soda|powder)|yeast|seasoning|oil|vinegar|spray)\b/],
   ["Pantry & Dry Goods", /\b(flour|sugar|rice|pasta|noodles?|oats?|broth|stock|sauce|beans?|lentils?|honey|syrup|chocolate|chips|cocoa|walnuts?|pecans?|almonds?|peanut butter|bread ?crumbs?|cans?|canned|tomato paste|crackers?|cereal|soups?|bouillon|gravy)\b/],
@@ -78,6 +93,7 @@ const readItem = (line) => {
 
 export function buildGroceryList(entries, recipesById) {
   const items = new Map();
+  const seasonings = new Map();
   for (const entry of entries) {
     const recipe = recipesById.get(entry.recipe_id);
     const batches = Number(entry.batches);
@@ -86,6 +102,11 @@ export function buildGroceryList(entries, recipesById) {
       if (!raw || raw.startsWith("—")) continue;
       const line = scaleIngredient(raw, batches).trim();
       const item = readItem(line);
+      const seasoning = readSeasoning(item);
+      if (seasoning) {
+        for (const name of seasoning.names) seasonings.set(name, (seasonings.get(name) || 0) + seasoning.tsp);
+        continue;
+      }
       const id = `${item.key}|${item.unit}|${item.qty === null ? "text" : "qty"}`;
       const have = items.get(id);
       if (!have) items.set(id, { ...item, id, times: 1 });
@@ -109,6 +130,11 @@ export function buildGroceryList(entries, recipesById) {
     }
     const aisle = it.unit === "can" || it.unit === "jar" ? "Pantry & Dry Goods" : aisleFor(it.key);
     (groups[aisle] ||= []).push({ id: it.id, text });
+  }
+  for (const [name, tsp] of seasonings) {
+    const label = name === "salt" ? "Salt" : "Pepper";
+    const text = tsp ? `${label} (${formatQuantity(tsp)} tsp)` : label;
+    (groups["Spices & Staples"] ||= []).push({ id: `${name}|seasoning`, text });
   }
   const order = ["Produce", "Meat & Seafood", "Dairy & Eggs", "Bakery", "Pantry & Dry Goods", "Spices & Staples", "Other"];
   return order.filter((a) => groups[a]).map((aisle) => ({ aisle, items: groups[aisle].sort((a, b) => a.id.localeCompare(b.id)) }));

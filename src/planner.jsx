@@ -78,7 +78,7 @@ function RecipePicker({ day, recipes, onPick, onClose }) {
   const [search, setSearch] = useState("");
   const list = recipes.filter(r => !search || r.title?.toLowerCase().includes(search.toLowerCase()));
   return (
-    <div style={{position:"fixed",inset:0,zIndex:55,background:C.bg,overflowY:"auto"}}>
+    <div style={{position:"fixed",inset:0,zIndex:55,background:C.bg,overflowY:"auto",overflowX:"hidden",overscrollBehavior:"contain",touchAction:"pan-y pinch-zoom"}}>
       <div style={{maxWidth:640,margin:"0 auto",padding:"calc(env(safe-area-inset-top,0px) + 12px) 20px 40px",display:"flex",flexDirection:"column",gap:12}}>
         <button style={{...linkBtn,alignSelf:"flex-start"}} onClick={onClose}>Back</button>
         <h2 style={{fontFamily:SERIF,fontWeight:500,fontSize:"1.6rem"}}>Add to {dayLabel(day)}</h2>
